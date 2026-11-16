@@ -114,11 +114,70 @@
 </head>
 <body class="text-sumi min-h-screen flex flex-col justify-between relative">
 
-    <!-- メインコンテンツ -->
-    <div class="max-w-md w-full mx-auto p-4 flex-grow flex flex-col justify-between relative z-10">
+    <!-- 🏯 オープニング（ゲーム説明）画面 -->
+    <div id="intro-screen" class="max-w-md w-full mx-auto p-4 flex-grow flex flex-col justify-center relative z-20 transition-all duration-500">
+        <div class="washi-card rounded-3xl p-6 shadow-xl border-2 border-amber-200/80 relative overflow-hidden text-center">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-shunuri via-kogane to-matsuba"></div>
+
+            <div class="inline-block bg-shunuri text-white px-3 py-0.5 rounded-full text-[10px] font-semibold tracking-widest mb-2 mt-1 shadow-sm">
+                地方創生・探究シミュレーター
+            </div>
+            <h1 class="text-3xl font-black font-japanese text-sumi flex items-center justify-center gap-2 tracking-wide mb-1">
+                <span>🏮</span> 日本再生物語 <span>🏯</span>
+            </h1>
+            <p class="text-xs text-stone-600 font-medium mb-4">〜過疎化の街を令和の知事として輝かせよ！〜</p>
+
+            <!-- ストーリー・ミッション導入 -->
+            <div class="bg-amber-50/80 rounded-2xl p-3.5 text-left text-xs text-stone-700 leading-relaxed border border-amber-200/80 mb-4 font-japanese shadow-inner">
+                <p class="font-bold text-shunuri mb-1">📜 あなたへの使命</p>
+                <p>時は<span class="font-bold text-sumi">2026年</span>。人口減少と高齢化が進む地方自治体の新知事に就任したあなた。</p>
+                <p class="mt-1"><span class="font-bold text-sumi">2050年までの24年間</span>で、限られた予算をやりくりしながら地域の魅力と暮らしやすさを高め、街をV字回復させましょう！</p>
+            </div>
+
+            <!-- 遊び方3ステップ -->
+            <div class="space-y-2 text-left text-xs mb-5 font-japanese">
+                <div class="text-[11px] font-bold text-stone-500 px-1">💡 遊び方のポイント</div>
+
+                <div class="bg-white/90 p-2.5 rounded-xl border border-stone-200 flex items-start gap-2.5 shadow-xs">
+                    <span class="text-xl bg-rose-50 p-1.5 rounded-lg border border-rose-100">📜</span>
+                    <div>
+                        <div class="font-bold text-stone-800">1. 9種類の施策で街づくり</div>
+                        <div class="text-[11px] text-stone-500">子育て・観光・IT誘致など予算を使って政策を実行すると1年進みます。</div>
+                    </div>
+                </div>
+
+                <div class="bg-white/90 p-2.5 rounded-xl border border-stone-200 flex items-start gap-2.5 shadow-xs">
+                    <span class="text-xl bg-amber-50 p-1.5 rounded-lg border border-amber-100">💰</span>
+                    <div>
+                        <div class="font-bold text-stone-800">2. 税率と4つの指標のバランス</div>
+                        <div class="text-[11px] text-stone-500">「人口・予算・魅力・満足度」を見ながら、減税・標準・増税を切り替えよう。</div>
+                    </div>
+                </div>
+
+                <div class="bg-white/90 p-2.5 rounded-xl border border-stone-200 flex items-start gap-2.5 shadow-xs">
+                    <span class="text-xl bg-blue-50 p-1.5 rounded-lg border border-blue-100">🚨</span>
+                    <div>
+                        <div class="font-bold text-stone-800">3. 住民の声と緊急事態への決断</div>
+                        <div class="text-[11px] text-stone-500">市民のリアルな投書や突然の災害・インフラ危機を乗り越え、最高ランクを目指そう！</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ゲームスタートボタン -->
+            <button onclick="startGame()" class="w-full bg-gradient-to-r from-shunuri to-red-700 hover:from-red-600 hover:to-red-800 active:scale-[0.98] text-white font-bold py-3.5 px-4 rounded-2xl shadow-lg transition duration-150 flex items-center justify-center gap-2 text-base font-japanese border border-red-400/40">
+                <span>🚩</span> 知事に就任する（ゲーム開始）
+            </button>
+        </div>
+    </div>
+
+    <!-- メインコンテンツ（初期状態は非表示） -->
+    <div id="game-screen" class="hidden max-w-md w-full mx-auto p-4 flex-grow flex flex-col justify-between relative z-10">
 
         <!-- ヘッダー -->
-        <header class="text-center my-1.5">
+        <header class="text-center my-1.5 relative">
+            <button onclick="showIntro()" title="遊び方を見る" class="absolute right-0 top-1 bg-white/90 hover:bg-amber-50 text-stone-600 border border-stone-300 rounded-full px-2.5 py-0.5 text-[10px] font-japanese shadow-xs transition active:scale-95">
+                📖 ルール
+            </button>
             <div class="inline-block bg-shunuri text-white px-3 py-0.5 rounded-full text-[10px] font-semibold tracking-widest mb-1 shadow-sm">
                 地方創生・探究シミュレーター
             </div>
@@ -677,6 +736,31 @@
             updateAdvisor('welcome');
             generateDynamicVoices();
         });
+
+        // 🚩 オープニング画面からゲーム画面へ切り替え
+        function startGame() {
+            const intro = document.getElementById('intro-screen');
+            const game = document.getElementById('game-screen');
+            intro.classList.add('hidden');
+            game.classList.remove('hidden');
+            game.classList.add('animate-slide-in');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('2026年、知事に就任しました！');
+        }
+
+        // 📖 ゲーム中いつでもルール説明画面を確認できるようにする
+        function showIntro() {
+            const intro = document.getElementById('intro-screen');
+            const game = document.getElementById('game-screen');
+            const startBtn = intro.querySelector('button');
+            if (startBtn) {
+                startBtn.innerHTML = '<span>▶️</span> ゲームに戻る';
+            }
+            game.classList.add('hidden');
+            intro.classList.remove('hidden');
+            intro.classList.add('animate-slide-in');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
         // タブ切り替え
         function switchFeedbackTab(tabName) {
