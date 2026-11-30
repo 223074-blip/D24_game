@@ -68,13 +68,13 @@
         .float-number {
             position: absolute;
             left: 50%;
-            top: 20%;
+            top: 25%;
             pointer-events: none;
             font-weight: 900;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             z-index: 40;
             animation: pop-float 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-            text-shadow: 0 2px 4px rgba(255,255,255,0.9);
+            text-shadow: 0 2px 4px rgba(255,255,255,0.95), 0 0 2px rgba(255,255,255,0.9);
             white-space: nowrap;
         }
 
@@ -104,11 +104,20 @@
         }
 
         @keyframes slide-in-right {
-            from { opacity: 0; transform: translateX(20px); }
+            from { opacity: 0; transform: translateX(15px); }
             to { opacity: 1; transform: translateX(0); }
         }
         .animate-slide-in {
             animation: slide-in-right 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        .animate-sway {
+            animation: sway 3s infinite ease-in-out;
+            display: inline-block;
         }
     </style>
 </head>
@@ -120,18 +129,18 @@
             <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-shunuri via-kogane to-matsuba"></div>
 
             <div class="inline-block bg-shunuri text-white px-3 py-0.5 rounded-full text-[10px] font-semibold tracking-widest mb-2 mt-1 shadow-sm">
-                地方創生・探究シミュレーター
+                地方創生・SDGs探究シミュレーター
             </div>
             <h1 class="text-3xl font-black font-japanese text-sumi flex items-center justify-center gap-2 tracking-wide mb-1">
                 <span>🏮</span> 日本再生物語 <span>🏯</span>
             </h1>
-            <p class="text-xs text-stone-600 font-medium mb-4">〜過疎化の街を令和の知事として輝かせよ！〜</p>
+            <p class="text-xs text-stone-600 font-medium mb-4">〜限界集落の街を令和の知事として輝かせよ！〜</p>
 
             <!-- ストーリー・ミッション導入 -->
             <div class="bg-amber-50/80 rounded-2xl p-3.5 text-left text-xs text-stone-700 leading-relaxed border border-amber-200/80 mb-4 font-japanese shadow-inner">
                 <p class="font-bold text-shunuri mb-1">📜 あなたへの使命</p>
-                <p>時は<span class="font-bold text-sumi">2026年</span>。人口減少と高齢化が進む地方自治体の新知事に就任したあなた。</p>
-                <p class="mt-1"><span class="font-bold text-sumi">2050年までの24年間</span>で、限られた予算をやりくりしながら地域の魅力と暮らしやすさを高め、街をV字回復させましょう！</p>
+                <p>時は<span class="font-bold text-sumi">2026年</span>。人口わずか800人・財政8億円・魅力度10pt・満足度10%という崖っぷちの自治体の新知事に就任したあなた。</p>
+                <p class="mt-1"><span class="font-bold text-sumi">2050年までの24年間</span>で、限られた予算をやりくりしながら地域の魅力と暮らしやすさを高め、持続可能な理想郷へ導きましょう！</p>
             </div>
 
             <!-- 遊び方3ステップ -->
@@ -142,7 +151,7 @@
                     <span class="text-xl bg-rose-50 p-1.5 rounded-lg border border-rose-100">📜</span>
                     <div>
                         <div class="font-bold text-stone-800">1. 9種類の施策で街づくり</div>
-                        <div class="text-[11px] text-stone-500">子育て・観光・IT誘致など予算を使って政策を実行すると1年進みます。</div>
+                        <div class="text-[11px] text-stone-500">子育て・観光・IT誘致など予算を使って政策を実行すると1年進みます（同じ施策の連打は効果が薄れます）。</div>
                     </div>
                 </div>
 
@@ -155,10 +164,10 @@
                 </div>
 
                 <div class="bg-white/90 p-2.5 rounded-xl border border-stone-200 flex items-start gap-2.5 shadow-xs">
-                    <span class="text-xl bg-blue-50 p-1.5 rounded-lg border border-blue-100">🚨</span>
+                    <span class="text-xl bg-blue-50 p-1.5 rounded-lg border border-blue-100">🌍</span>
                     <div>
-                        <div class="font-bold text-stone-800">3. 住民の声と緊急事態への決断</div>
-                        <div class="text-[11px] text-stone-500">市民のリアルな投書や突然の災害・インフラ危機を乗り越え、最高ランクを目指そう！</div>
+                        <div class="font-bold text-stone-800">3. パンデミック＆SDGs課題への決断</div>
+                        <div class="text-[11px] text-stone-500">感染症危機や選んだ政策に伴うSDGs課題（環境・格差・ごみ問題等）を乗り越え、難関のSランクを目指そう！</div>
                     </div>
                 </div>
             </div>
@@ -175,16 +184,19 @@
 
         <!-- ヘッダー -->
         <header class="text-center my-1.5 relative">
+            <button onclick="toggleSound()" id="sound-toggle-btn" title="効果音切替" class="absolute left-0 top-1 bg-white/90 hover:bg-amber-50 text-stone-600 border border-stone-300 rounded-full px-2.5 py-0.5 text-[10px] font-japanese shadow-xs transition active:scale-95">
+                🔊 音ON
+            </button>
             <button onclick="showIntro()" title="遊び方を見る" class="absolute right-0 top-1 bg-white/90 hover:bg-amber-50 text-stone-600 border border-stone-300 rounded-full px-2.5 py-0.5 text-[10px] font-japanese shadow-xs transition active:scale-95">
                 📖 ルール
             </button>
             <div class="inline-block bg-shunuri text-white px-3 py-0.5 rounded-full text-[10px] font-semibold tracking-widest mb-1 shadow-sm">
-                地方創生・探究シミュレーター
+                地方創生・SDGs探究シミュレーター
             </div>
             <h1 class="text-2xl font-black font-japanese text-sumi flex items-center justify-center gap-2 tracking-wide">
                 <span>🏮</span> 日本再生物語 <span>🏯</span>
             </h1>
-            <p class="text-xs text-stone-600 mt-0.5 font-medium">過疎化の街を令和の知事として輝かせよ！</p>
+            <p class="text-xs text-stone-600 mt-0.5 font-medium">限界集落の街を令和の知事として輝かせよ！</p>
             <div class="w-16 h-0.5 bg-kogane mx-auto mt-1.5 rounded-full"></div>
         </header>
 
@@ -193,11 +205,11 @@
             <div class="washi-card rounded-2xl p-2.5 border border-stone-200 relative overflow-hidden shadow-sm">
                 <div class="flex justify-between items-center mb-1 text-[10px] font-japanese font-bold text-stone-500">
                     <span class="flex items-center gap-1"><span>🏙️</span> 地域の景観モニター</span>
-                    <span id="town-status-tag" class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-sans text-[9px]">活気あり</span>
+                    <span id="town-status-tag" class="bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full font-sans text-[9px]">過疎危機・停滞中</span>
                 </div>
                 
                 <!-- 動的アニメーションアイコン背景エリア -->
-                <div id="town-visual-box" class="h-16 bg-gradient-to-b from-sky-100 to-amber-50 rounded-xl p-2 flex items-center justify-around border border-stone-200/80 relative overflow-hidden transition-all duration-500">
+                <div id="town-visual-box" class="h-16 bg-gradient-to-b from-slate-200 to-stone-200 rounded-xl p-2 flex items-center justify-around border border-stone-200/80 relative overflow-hidden transition-all duration-500">
                     <!-- JSで動的に絵文字・アイコンを配置 -->
                 </div>
             </div>
@@ -216,12 +228,12 @@
                 </button>
             </div>
 
-            <!-- 1. アドバイザー表示エリア -->
+            <!-- 1. アドバイザー表示エリア（人物SVGイラスト付き） -->
             <div id="advisor-tab-content">
                 <div id="advisor-box" class="washi-card rounded-2xl p-3.5 border-l-4 border-l-kikyo flex items-start gap-3 shadow-md transition-all duration-300 relative overflow-hidden">
                     <div class="absolute -right-2 -bottom-2 text-6xl opacity-5 pointer-events-none font-japanese">助言</div>
-                    <div id="advisor-avatar" class="text-4xl bg-amber-100/80 p-2.5 rounded-2xl flex-shrink-0 border border-amber-200 shadow-sm text-center animate-bounce-subtle">
-                        👩‍💼
+                    <div id="advisor-avatar" class="w-14 h-14 bg-amber-100/80 p-1 rounded-2xl flex-shrink-0 border border-amber-200 shadow-sm flex items-center justify-center overflow-hidden animate-bounce-subtle">
+                        <!-- JSで人物SVGイラストを挿入 -->
                     </div>
                     <div class="flex-grow text-xs">
                         <div class="flex items-center justify-between mb-1">
@@ -232,7 +244,7 @@
                             <span class="text-[9px] text-stone-400 font-japanese">直近の所感</span>
                         </div>
                         <div id="advisor-speech" class="text-stone-800 leading-relaxed font-japanese bg-white/70 p-2.5 rounded-xl border border-stone-200/80 shadow-inner">
-                            知事、就任おめでとうございます！まずは地域の課題に合わせて「税率」や「施策」を整えていきましょう。
+                            知事、就任おめでとうございます！人口800人・予算8億円・魅力10pt・満足度10%とまさに崖っぷちのスタートです。まずは低予算で実行できる「農林水産(5億)」や「IT誘致(6億)」から再建を始めましょう！
                         </div>
                     </div>
                 </div>
@@ -262,7 +274,7 @@
                 <span id="remaining-years" class="text-xs text-stone-400 font-semibold">（残り 24 年）</span>
             </div>
 
-            <!-- ステータス 2x2 グリッド（フローティング数値を浮かばせる relative） -->
+            <!-- ステータス 2x2 グリッド -->
             <div class="grid grid-cols-2 gap-3 text-center mb-3 relative">
                 
                 <!-- 人口 -->
@@ -270,7 +282,7 @@
                     <div class="text-[11px] text-stone-600 font-bold font-japanese flex items-center justify-center gap-1">
                         <span>🎎</span> 地域の人口
                     </div>
-                    <div id="population" class="text-base font-extrabold text-stone-800 mt-0.5">5,000 人</div>
+                    <div id="population" class="text-base font-extrabold text-stone-800 mt-0.5">800 人</div>
                     <div id="pop-change" class="text-[10px] text-matsuba font-bold">前年比 +0人</div>
                 </div>
 
@@ -279,8 +291,8 @@
                     <div class="text-[11px] text-stone-600 font-bold font-japanese flex items-center justify-center gap-1">
                         <span>🌾</span> 予算（財政）
                     </div>
-                    <div id="budget" class="text-base font-extrabold text-stone-800 mt-0.5">30 億円</div>
-                    <div id="tax-income" class="text-[10px] text-kogane font-bold">年税収 +5億円</div>
+                    <div id="budget" class="text-base font-extrabold text-stone-800 mt-0.5">8.0 億円</div>
+                    <div id="tax-income" class="text-[10px] text-kogane font-bold">年税収 +2.7億円</div>
                 </div>
 
                 <!-- 魅力度 -->
@@ -288,9 +300,9 @@
                     <div class="text-[11px] text-stone-600 font-bold font-japanese flex items-center justify-center gap-1">
                         <span>🏯</span> 地域の魅力
                     </div>
-                    <div id="attraction" class="text-base font-extrabold text-stone-800 mt-0.5">30 pt</div>
+                    <div id="attraction" class="text-base font-extrabold text-stone-800 mt-0.5">10 pt</div>
                     <div class="w-full bg-stone-200 h-1.5 rounded-full mt-1.5 overflow-hidden">
-                        <div id="attraction-bar" class="bg-kikyo h-full transition-all duration-500" style="width: 30%"></div>
+                        <div id="attraction-bar" class="bg-kikyo h-full transition-all duration-500" style="width: 10%"></div>
                     </div>
                 </div>
 
@@ -299,9 +311,9 @@
                     <div class="text-[11px] text-stone-600 font-bold font-japanese flex items-center justify-center gap-1">
                         <span>🍵</span> 住民満足度
                     </div>
-                    <div id="satisfaction" class="text-base font-extrabold text-stone-800 mt-0.5">40 %</div>
+                    <div id="satisfaction" class="text-base font-extrabold text-stone-800 mt-0.5">10 %</div>
                     <div class="w-full bg-stone-200 h-1.5 rounded-full mt-1.5 overflow-hidden">
-                        <div id="satisfaction-bar" class="bg-matsuba h-full transition-all duration-500" style="width: 40%"></div>
+                        <div id="satisfaction-bar" class="bg-matsuba h-full transition-all duration-500" style="width: 10%"></div>
                     </div>
                 </div>
             </div>
@@ -320,7 +332,7 @@
                         ⚖️ 標準<br><span class="text-[9px] text-stone-200">標準税収</span>
                     </button>
                     <button onclick="setTaxMode('high')" id="tax-btn-high" class="py-1.5 px-2 rounded-lg bg-white border border-stone-300 font-japanese text-[11px] hover:bg-stone-50 transition active:scale-95">
-                        🔺 増税<br><span class="text-[9px] text-stone-500">税収+30%</span>
+                        🔺 増税<br><span class="text-[9px] text-stone-500">税収+28%</span>
                     </button>
                 </div>
             </div>
@@ -341,7 +353,7 @@
                         <div class="text-[11px] text-stone-500">人口増加率UP / 満足度向上</div>
                     </div>
                     <div class="text-right">
-                        <span class="inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">10億円</span>
+                        <span class="cost-badge inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">10億円</span>
                     </div>
                 </button>
 
@@ -352,7 +364,7 @@
                         <div class="text-[11px] text-stone-500">魅力度大幅UP / 税収基盤強化</div>
                     </div>
                     <div class="text-right">
-                        <span class="inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">8億円</span>
+                        <span class="cost-badge inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">8億円</span>
                     </div>
                 </button>
 
@@ -363,7 +375,7 @@
                         <div class="text-[11px] text-stone-500">満足度大幅UP / 流出を防止</div>
                     </div>
                     <div class="text-right">
-                        <span class="inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">12億円</span>
+                        <span class="cost-badge inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">12億円</span>
                     </div>
                 </button>
 
@@ -374,7 +386,7 @@
                         <div class="text-[11px] text-stone-500">即時に移住者増 / 魅力度UP</div>
                     </div>
                     <div class="text-right">
-                        <span class="inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">6億円</span>
+                        <span class="cost-badge inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">6億円</span>
                     </div>
                 </button>
 
@@ -385,7 +397,7 @@
                         <div class="text-[11px] text-stone-500">低コスト / 持続的税収UP</div>
                     </div>
                     <div class="text-right">
-                        <span class="inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">5億円</span>
+                        <span class="cost-badge inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">5億円</span>
                     </div>
                 </button>
 
@@ -396,7 +408,7 @@
                         <div class="text-[11px] text-stone-500">若者の流出阻止 / 人口維持力UP</div>
                     </div>
                     <div class="text-right">
-                        <span class="inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">15億円</span>
+                        <span class="cost-badge inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">15億円</span>
                     </div>
                 </button>
 
@@ -407,7 +419,7 @@
                         <div class="text-[11px] text-stone-500">満足度大幅UP / 高齢者の安心</div>
                     </div>
                     <div class="text-right">
-                        <span class="inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">9億円</span>
+                        <span class="cost-badge inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">9億円</span>
                     </div>
                 </button>
 
@@ -418,7 +430,7 @@
                         <div class="text-[11px] text-stone-500">先進魅力UP / 企業税収増</div>
                     </div>
                     <div class="text-right">
-                        <span class="inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">14億円</span>
+                        <span class="cost-badge inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">14億円</span>
                     </div>
                 </button>
 
@@ -429,7 +441,7 @@
                         <div class="text-[11px] text-stone-500">魅力度＆満足度ダブルUP</div>
                     </div>
                     <div class="text-right">
-                        <span class="inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">7億円</span>
+                        <span class="cost-badge inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs">7億円</span>
                     </div>
                 </button>
             </div>
@@ -446,20 +458,20 @@
                 <span>📰</span> 地域回覧板（最新ログ）
             </h3>
             <div id="log-container" class="log-scroll text-xs space-y-1.5 max-h-24 overflow-y-auto pr-1">
-                <div class="p-1.5 bg-stone-50 rounded text-stone-600 border-l-2 border-stone-300 font-japanese">【2026年】新知事に就任しました。日本の地域再生に向けて出発しましょう！</div>
+                <div class="p-1.5 bg-stone-50 rounded text-stone-600 border-l-2 border-stone-300 font-japanese">【2026年】人口800人・予算8億円・魅力10pt・満足度10%という崖っぷちから新知事に就任しました！</div>
             </div>
         </section>
 
         <!-- フッター -->
         <footer class="text-center text-[10px] text-stone-400 py-1 font-japanese">
-            高校・探究学習教材 Webアプリ
+            高校・探究学習教材 Webアプリ（SDGs・地方創生対応版）
         </footer>
     </div>
 
-    <!-- 🚨 緊急危機モーダル -->
+    <!-- 🚨 緊急危機・SDGs課題モーダル -->
     <div id="crisis-modal" class="fixed inset-0 bg-stone-900/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-50">
         <div class="washi-card rounded-3xl max-w-md w-full p-5 text-center shadow-2xl border-2 crisis-border relative overflow-hidden">
-            <div class="bg-shunuri text-white text-xs font-bold px-3 py-1 rounded-full inline-block mb-2 shadow-sm animate-pulse">
+            <div id="crisis-badge-header" class="bg-shunuri text-white text-xs font-bold px-3 py-1 rounded-full inline-block mb-2 shadow-sm animate-pulse">
                 🚨 緊急事態発生！知事の決断
             </div>
             <h2 id="crisis-title" class="text-lg font-black font-japanese text-sumi mb-2">老朽化インフラの落橋危機</h2>
@@ -471,7 +483,7 @@
             <div class="space-y-2">
                 <button id="crisis-opt1" onclick="resolveCrisis(1)" class="w-full bg-matsuba hover:bg-emerald-800 active:scale-95 text-white font-bold py-2.5 px-3 rounded-xl text-xs font-japanese transition text-left flex justify-between items-center shadow-md">
                     <span id="crisis-opt1-text">🔧 予算を投じて緊急工事を行う</span>
-                    <span id="crisis-cost1" class="bg-white/20 px-2 py-0.5 rounded text-[10px] flex-shrink-0 ml-2">8億円支出</span>
+                    <span id="crisis-cost1" class="bg-white/20 px-2 py-0.5 rounded text-[10px] flex-shrink-0 ml-2">5億円支出</span>
                 </button>
                 <button id="crisis-opt2" onclick="resolveCrisis(2)" class="w-full bg-stone-600 hover:bg-stone-700 active:scale-95 text-white font-bold py-2.5 px-3 rounded-xl text-xs font-japanese transition text-left flex justify-between items-center shadow-md">
                     <span id="crisis-opt2-text">⚠️ 工事を見送り通行規制で耐える</span>
@@ -520,485 +532,1064 @@
     </div>
 
     <!-- トースト通知 -->
-    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-stone-800 text-amber-100 text-xs px-4 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 border border-amber-300/30 font-japanese">
-        メッセージ
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-sumi/95 text-white text-xs font-japanese px-4 py-2.5 rounded-full shadow-xl border border-stone-600 z-50 transition-all duration-300 opacity-0 pointer-events-none whitespace-nowrap">
+        通知メッセージ
     </div>
 
-    <!-- JavaScript ロジック -->
     <script>
-        // ゲーム状態の初期化
-        let gameState = {
-            year: 2026,
-            population: 5000,
-            budget: 30,
-            attraction: 30,
-            satisfaction: 40,
-            taxMode: 'normal',
-            youthBoost: 0,      // 出生・定住ブースト
-            economyBoost: 0,    // 産業・観光税収ブースト
-            retentionBoost: 0,  // 流出防止ブースト
-            popChangeLastYear: 0,
-            currentCrisis: null,
-            activeTab: 'advisor',
-            lastAction: null,
-            isGameOver: false
+        /**
+         * ==========================================
+         * 1. ゲーム状態管理オブジェクト
+         * ==========================================
+         */
+        const START_YEAR = 2026;
+        const END_YEAR = 2050;
+        const INITIAL_POPULATION = 800;
+        const INITIAL_BUDGET = 8;
+
+        let state = {
+            year: START_YEAR,
+            population: INITIAL_POPULATION,
+            prevPopulation: INITIAL_POPULATION,
+            budget: INITIAL_BUDGET, // 億円（最小限の初期財政）
+            attraction: 10,         // pt (0-100)
+            satisfaction: 10,       // % (0-100)
+            taxMode: 'normal',      // 'low' | 'normal' | 'high'
+            bonuses: {
+                birthRate: 0,       // 人口成長補正
+                taxBoost: 0,        // 基礎税収加算（億円）
+                retention: 0,       // 若者定着率補正
+            },
+            policyCounts: {},       // 各施策の実行回数
+            lastPolicyKey: null,    // 直前に実行した施策キー（SDGs連動用）
+            triggeredSdgs: [],      // 発生済みのSDGs課題ID
+            currentCrisis: null,    // 発生中の緊急イベント
+            isGameOver: false,
+            soundEnabled: true
         };
 
-        // 施策マスターデータ
+        /**
+         * ==========================================
+         * 2. ご意見番キャラクター人物SVGイラスト定義
+         * ==========================================
+         */
+        const ADVISOR_AVATARS = {
+            aoi: `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <circle cx="32" cy="32" r="32" fill="#E0E7FF"/>
+                    <path d="M16 28 C16 14 48 14 48 28 L50 48 L14 48 Z" fill="#1E293B"/>
+                    <path d="M14 64 C14 48 50 48 50 64 Z" fill="#2B3A67"/>
+                    <polygon points="28,48 36,48 32,57" fill="#FFFFFF"/>
+                    <polygon points="31,50 33,50 34,58 32,61 30,58" fill="#C8392B"/>
+                    <circle cx="32" cy="30" r="13" fill="#FDE6D8"/>
+                    <path d="M19 28 C22 18 42 18 45 28 C40 23 24 23 19 28 Z" fill="#1E293B"/>
+                    <circle cx="27" cy="30" r="1.6" fill="#1E293B"/>
+                    <circle cx="37" cy="30" r="1.6" fill="#1E293B"/>
+                    <ellipse cx="24" cy="33" rx="2" ry="1" fill="#FCA5A5" opacity="0.7"/>
+                    <ellipse cx="40" cy="33" rx="2" ry="1" fill="#FCA5A5" opacity="0.7"/>
+                    <path d="M29 36 Q32 39 35 36" stroke="#C8392B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                </svg>
+            `,
+            kuroda: `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <circle cx="32" cy="32" r="32" fill="#FEF3C7"/>
+                    <path d="M12 64 C12 47 52 47 52 64 Z" fill="#374151"/>
+                    <polygon points="27,47 37,47 32,56" fill="#FFFFFF"/>
+                    <polygon points="30,49 34,49 35,62 29,62" fill="#C78800"/>
+                    <circle cx="32" cy="30" r="13.5" fill="#F5D0B5"/>
+                    <path d="M18 28 C18 15 46 15 46 28 C44 21 20 21 18 28 Z" fill="#4B5563"/>
+                    <rect x="22" y="27" width="8" height="5" rx="1" fill="none" stroke="#111827" stroke-width="1.5"/>
+                    <rect x="34" y="27" width="8" height="5" rx="1" fill="none" stroke="#111827" stroke-width="1.5"/>
+                    <line x1="30" y1="29.5" x2="34" y2="29.5" stroke="#111827" stroke-width="1.5"/>
+                    <circle cx="26" cy="29.5" r="1.4" fill="#111827"/>
+                    <circle cx="38" cy="29.5" r="1.4" fill="#111827"/>
+                    <path d="M28 37 L36 37" stroke="#78350F" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            `,
+            umeko: `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <circle cx="32" cy="32" r="32" fill="#FFE4E6"/>
+                    <circle cx="32" cy="14" r="7" fill="#D1D5DB"/>
+                    <path d="M13 64 C13 48 51 48 51 64 Z" fill="#2C4F32"/>
+                    <path d="M26 48 L32 58 L38 48" fill="none" stroke="#FDE68A" stroke-width="2.5"/>
+                    <circle cx="32" cy="31" r="13" fill="#FDE6D8"/>
+                    <path d="M19 29 C19 17 45 17 45 29 C40 22 24 22 19 29 Z" fill="#E5E7EB"/>
+                    <path d="M25 30 Q27 28 29 30" stroke="#374151" stroke-width="1.6" fill="none"/>
+                    <path d="M35 30 Q37 28 39 30" stroke="#374151" stroke-width="1.6" fill="none"/>
+                    <ellipse cx="24" cy="33" rx="2.2" ry="1.2" fill="#FDA4AF" opacity="0.8"/>
+                    <ellipse cx="40" cy="33" rx="2.2" ry="1.2" fill="#FDA4AF" opacity="0.8"/>
+                    <path d="M29 36 Q32 39.5 35 36" stroke="#C8392B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                </svg>
+            `,
+            ryoma: `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <circle cx="32" cy="32" r="32" fill="#FFEDD5"/>
+                    <path d="M15 26 C15 12 49 12 49 26 L52 46 L12 46 Z" fill="#1C1917"/>
+                    <path d="M12 64 C12 47 52 47 52 64 Z" fill="#1E293B"/>
+                    <path d="M25 47 L32 59 L39 47" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <circle cx="32" cy="30" r="13" fill="#F3C6A5"/>
+                    <path d="M19 27 C23 18 41 18 45 27 C39 22 25 22 19 27 Z" fill="#1C1917"/>
+                    <path d="M24 26 L29 27.5" stroke="#1C1917" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M40 26 L35 27.5" stroke="#1C1917" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="27" cy="30" r="1.7" fill="#1C1917"/>
+                    <circle cx="37" cy="30" r="1.7" fill="#1C1917"/>
+                    <path d="M28 36 Q32 40 36 36" stroke="#9A3412" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                </svg>
+            `,
+            kanzaki: `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <circle cx="32" cy="32" r="32" fill="#DBEAFE"/>
+                    <path d="M13 64 C13 48 51 48 51 64 Z" fill="#1E3A8A"/>
+                    <polygon points="28,48 36,48 32,57" fill="#FFFFFF"/>
+                    <circle cx="32" cy="30" r="13" fill="#FDE6D8"/>
+                    <path d="M19 28 C19 15 45 15 45 28 C41 20 23 20 19 28 Z" fill="#1E293B"/>
+                    <rect x="22" y="27.5" width="8.5" height="4.5" rx="1.5" fill="none" stroke="#2563EB" stroke-width="1.4"/>
+                    <rect x="33.5" y="27.5" width="8.5" height="4.5" rx="1.5" fill="none" stroke="#2563EB" stroke-width="1.4"/>
+                    <line x1="30.5" y1="29.5" x2="33.5" y2="29.5" stroke="#2563EB" stroke-width="1.4"/>
+                    <circle cx="26.5" cy="29.8" r="1.4" fill="#1E293B"/>
+                    <circle cx="37.5" cy="29.8" r="1.4" fill="#1E293B"/>
+                    <path d="M29 36.5 Q32 38.5 35 36.5" stroke="#1E293B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                </svg>
+            `
+        };
+
+        /**
+         * ==========================================
+         * 3. 政策データ定義（全9種）
+         * ==========================================
+         */
         const POLICIES = {
             youth: {
-                name: '子育て・子宝支援',
+                name: '👶 子育て・子宝支援',
                 cost: 10,
-                popImmediate: 120,
-                attraction: 2,
+                popInstant: 35,
+                attraction: 3,
                 satisfaction: 8,
-                youthBoost: 15,
-                economyBoost: 0,
-                retentionBoost: 5,
-                log: '保育料無償化と医療費助成を拡充！子育て世代の定住意欲が高まりました。',
-                advisorTag: 'youth'
+                birthRateBonus: 0.008,
+                taxBoost: 0,
+                retentionBonus: 0.004,
+                log: '保育料無償化と子育て世帯への住宅補助を開始！若い家族の移住と出生数が増え始めました。',
+                voice: { role: '30代子育て世代', icon: '👩‍👧', text: '医療費や保育の支援が手厚くなり、この街で二人目も安心して育てられます！' }
             },
             tourism: {
-                name: '観光・特産銘菓開発',
+                name: '🏯 観光・特産銘菓開発',
                 cost: 8,
-                popImmediate: 30,
+                popInstant: 15,
                 attraction: 12,
                 satisfaction: 3,
-                youthBoost: 0,
-                economyBoost: 1.5,
-                retentionBoost: 0,
-                log: 'ご当地銘菓と観光ルートがSNSで話題に！観光客が押し寄せています。',
-                advisorTag: 'tourism'
+                birthRateBonus: 0,
+                taxBoost: 0.8,
+                retentionBonus: 0,
+                log: '歴史街並みの整備とご当地銘菓ブランドが大ヒット！県外から多くの観光客が訪れています。',
+                voice: { role: '商店街・和菓子店主', icon: '🍡', text: '週末は観光客で行列ができるほど活気が戻ってきました！' }
             },
             infra: {
-                name: '街道・公共交通整備',
+                name: '🚌 街道・公共交通整備',
                 cost: 12,
-                popImmediate: 40,
+                popInstant: 20,
                 attraction: 5,
                 satisfaction: 12,
-                youthBoost: 0,
-                economyBoost: 0.5,
-                retentionBoost: 12,
-                log: 'コミュニティバス網と道路を再整備！通学・通院の利便性が劇的に向上しました。',
-                advisorTag: 'infra'
+                birthRateBonus: 0,
+                taxBoost: 0.3,
+                retentionBonus: 0.005,
+                log: 'デマンド交通と主要道路を整備！通学・通院の利便性が飛躍的に向上しました。',
+                voice: { role: '郊外在住の住民', icon: '🚌', text: '免許を返納してもバスで病院やスーパーに行けるようになって助かっています。' }
             },
             telework: {
-                name: '移住・IT拠点誘致',
+                name: '💻 移住・IT拠点誘致',
                 cost: 6,
-                popImmediate: 220,
+                popInstant: 55,
                 attraction: 7,
-                satisfaction: 2,
-                youthBoost: 5,
-                economyBoost: 1.0,
-                retentionBoost: 0,
-                log: '古民家サテライトオフィスを開設！都市部からIT企業やリモートワーカーが移住しました。',
-                advisorTag: 'telework'
+                satisfaction: 4,
+                birthRateBonus: 0.003,
+                taxBoost: 0.6,
+                retentionBonus: 0.004,
+                log: '古民家サテライトオフィスと高速光回線を整備！都市部からIT企業やリモートワーカーが移住しました。',
+                voice: { role: '東京からの移住エンジニア', icon: '💻', text: '豊かな自然と高速ネットが両立していて最高の仕事環境です！' }
             },
             agri: {
-                name: '農林水産・地産ブランド',
+                name: '🌾 農林水産・地産ブランド',
                 cost: 5,
-                popImmediate: 20,
-                attraction: 4,
+                popInstant: 15,
+                attraction: 5,
                 satisfaction: 5,
-                youthBoost: 0,
-                economyBoost: 1.5,
-                retentionBoost: 3,
-                log: 'ブランド農産物の六次産業化に成功！地域の基幹産業が息を吹き返しました。',
-                advisorTag: 'agri'
+                birthRateBonus: 0,
+                taxBoost: 0.9,
+                retentionBonus: 0.002,
+                log: 'スマート農業の導入と高級農産物の販路拡大に成功！地域の基幹産業が力強く稼ぎ始めました。',
+                voice: { role: '若手農家', icon: '🌾', text: 'ブランド米と旬の野菜が全国で高値で売れるようになり、後継者も増えてきました！' }
             },
             school: {
-                name: '高等教育・探究校創設',
+                name: '🏫 高等教育・探究校創設',
                 cost: 15,
-                popImmediate: 150,
+                popInstant: 45,
                 attraction: 10,
                 satisfaction: 7,
-                youthBoost: 10,
-                economyBoost: 0.5,
-                retentionBoost: 20,
-                log: '特色ある探究高校・高専を誘致！進学による若者の都市部流出に歯止めがかかりました。',
-                advisorTag: 'school'
+                birthRateBonus: 0.004,
+                taxBoost: 0.4,
+                retentionBonus: 0.009,
+                log: '全国から生徒が集まる地域みらい探究高校・高専を創設！若者の街外流出に歯止めがかかりました。',
+                voice: { role: '地元高校生', icon: '🎓', text: '地域課題を学ぶ探究授業が面白くて、将来もこの街で起業したいです！' }
             },
             medical: {
-                name: '地域医療・福祉ネット',
+                name: '🏥 地域医療・福祉ネット',
                 cost: 9,
-                popImmediate: 30,
-                attraction: 2,
-                satisfaction: 14,
-                youthBoost: 5,
-                economyBoost: 0,
-                retentionBoost: 10,
-                log: 'オンライン診療と巡回医療を整備！全世代が安心して暮らせる医療体制が整いました。',
-                advisorTag: 'medical'
+                popInstant: 15,
+                attraction: 3,
+                satisfaction: 13,
+                birthRateBonus: 0.002,
+                taxBoost: 0,
+                retentionBonus: 0.003,
+                log: 'オンライン診療と地域中核病院の連携を強化！全世代が安心して暮らせる医療体制が整いました。',
+                voice: { role: '高齢者世帯', icon: '👴', text: '夜間や急病のときもすぐ診てもらえる安心感は何物にも代えがたいです。' }
             },
             energy: {
-                name: '再エネ・スマートシティ',
+                name: '⚡ 再エネ・スマートシティ',
                 cost: 14,
-                popImmediate: 60,
+                popInstant: 25,
                 attraction: 11,
-                satisfaction: 4,
-                youthBoost: 0,
-                economyBoost: 2.5,
-                retentionBoost: 0,
-                log: '地産地消のクリーンエネルギー網を構築！環境先進自治体として企業誘致が進んでいます。',
-                advisorTag: 'energy'
+                satisfaction: 6,
+                birthRateBonus: 0,
+                taxBoost: 1.2,
+                retentionBonus: 0.003,
+                log: '小水力・太陽光の地産地消エネルギー網を構築！環境先進自治体として企業立地が相次いでいます。',
+                voice: { role: '環境NPO代表', icon: '🌱', text: '災害時にも電気が止まらない脱炭素の街として全国のモデルになっています！' }
             },
             culture: {
-                name: '伝統芸能・祭り復元',
+                name: '🏮 伝統芸能・祭り復元',
                 cost: 7,
-                popImmediate: 50,
+                popInstant: 20,
                 attraction: 9,
                 satisfaction: 9,
-                youthBoost: 3,
-                economyBoost: 0.8,
-                retentionBoost: 5,
-                log: '途絶えかけていた伝統の夏祭りが復活！地域の絆と誇りが蘇りました。',
-                advisorTag: 'culture'
+                birthRateBonus: 0.002,
+                taxBoost: 0.3,
+                retentionBonus: 0.004,
+                log: '途絶えかけていた伝統の夏祭りと職人技を復活！住民の郷土愛と誇りが大きく高まりました。',
+                voice: { role: '祭り保存会青年部', icon: '🏮', text: '世代を超えて一緒に神輿を担ぐことで、地域全体の絆が一気に深まりました！' }
             }
         };
 
-        // 緊急危機イベントデータ
-        const CRISIS_EVENTS = [
+        /**
+         * ==========================================
+         * 4. 緊急危機 & 政策連動型SDGs課題イベント定義
+         * ==========================================
+         */
+        const GENERAL_CRISES = [
             {
+                id: 'pandemic',
+                badge: '🦠 緊急事態・SDGs目標3（保健と福祉）',
+                title: '未知の感染症パンデミック発生！',
+                icon: '😷',
+                desc: '全国で新興感染症が流行し、当地域でもクラスターが発生！医療体制の逼迫と地域経済の冷え込みに、知事としての即断が求められています。',
+                opt1Text: '🏥 臨時医療体制と生活・事業支援金を即時給付',
+                cost1Label: '7億円支出',
+                cost1: 7,
+                satis1: 5,
+                attr1: 2,
+                pop1: 0,
+                opt2Text: '🏠 財政温存のため外出自粛要請のみで耐え忍ぶ',
+                cost2Label: '満足度-15 / 人口減',
+                satis2: -15,
+                attr2: -6,
+                pop2: -60
+            },
+            {
+                id: 'bridge',
+                badge: '🚨 緊急事態・SDGs目標9（強靭なインフラ）',
                 title: '老朽化インフラの落橋危機',
                 icon: '🌉',
                 desc: '町の中央大橋で深刻な劣化が見つかりました。今すぐ補修しなければ通行止めになり、住民の生活と物流に大打撃を与えます。',
-                opt1Text: '🔧 予算を投じて緊急工事を行う',
-                cost1Label: '8億円支出',
-                cost1: 8,
-                opt1Effect: { satisfaction: 3, attraction: 0, pop: 0 },
-                opt1Log: '中央大橋の緊急補修を完了し、物流と生活を守り抜きました！',
-                opt2Text: '⚠️ 工事を見送り通行規制で耐える',
-                cost2Label: '満足度/魅力DOWN',
-                opt2Effect: { satisfaction: -14, attraction: -10, pop: -150 },
-                opt2Log: '中央大橋の通行規制により大渋滞が発生。住民の不満が噴出しています…'
+                opt1Text: '🔧 予算を投じて緊急耐震・補修工事を行う',
+                cost1Label: '5億円支出',
+                cost1: 5,
+                satis1: 4,
+                attr1: 2,
+                pop1: 0,
+                opt2Text: '⚠️ 工事を見送り通行規制で当面をしのぐ',
+                cost2Label: '満足度-12 / 魅力-6',
+                satis2: -12,
+                attr2: -6,
+                pop2: -30
             },
             {
-                title: '大型台風・豪雨による河川氾濫の恐れ',
+                id: 'typhoon',
+                badge: '🌊 緊急事態・SDGs目標13（気候変動対策）',
+                title: '記録的豪雨・土砂災害の発生',
                 icon: '⛈️',
-                desc: '記録的な集中豪雨が接近中！防災堤防の緊急強化と避難所運営に予算を投じますか？',
-                opt1Text: '🛡️ 防災対策・緊急治水に全力投球',
-                cost1Label: '10億円支出',
-                cost1: 10,
-                opt1Effect: { satisfaction: 6, attraction: 2, pop: 0 },
-                opt1Log: '迅速な防災投資により豪雨被害を最小限に食い止め、知事への信頼が高まりました！',
-                opt2Text: '🙏 最小限の警戒体制で様子を見る',
-                cost2Label: '人口/満足度DOWN',
-                opt2Effect: { satisfaction: -16, attraction: -8, pop: -220 },
-                opt2Log: '浸水被害が発生し、被災した住民の一部が町外へ転出してしまいました…'
-            },
-            {
-                title: '地域唯一の総合病院が撤退危機',
-                icon: '🏥',
-                desc: '医師不足と赤字経営により、町の中核病院が閉院を検討しています。緊急補助金で引き留めますか？',
-                opt1Text: '💉 緊急運営補助と医師招へいを実施',
-                cost1Label: '9億円支出',
-                cost1: 9,
-                opt1Effect: { satisfaction: 5, attraction: 3, pop: 50 },
-                opt1Log: '中核病院の存続が決定！地域医療が守られ住民は胸を撫で下ろしました。',
-                opt2Text: '💸 財政難のため撤退を容認する',
-                cost2Label: '満足度激減/流出',
-                opt2Effect: { satisfaction: -18, attraction: -10, pop: -250 },
-                opt2Log: '病院の閉院により無医村化が進行。高齢者や子育て世帯の転出が相次いでいます…'
-            },
-            {
-                title: '老舗企業・工場の海外移転計画',
-                icon: '🏭',
-                desc: '地元の雇用を支えてきた主要工場がコスト削減のため移転を計画中。設備投資補助で引き留めますか？',
-                opt1Text: '🤝 企業立地補助・減税特例を提示',
-                cost1Label: '7億円支出',
-                cost1: 7,
-                opt1Effect: { satisfaction: 4, attraction: 4, pop: 80, economy: 1.0 },
-                opt1Log: '主要工場の残留が決定！地域の雇用が守られ経済基盤が安定しました。',
-                opt2Text: '📉 市場原理に任せ引き留めを見送る',
-                cost2Label: '税収/人口DOWN',
-                opt2Effect: { satisfaction: -12, attraction: -6, pop: -200, economy: -1.5 },
-                opt2Log: '工場閉鎖により多くの失業者が発生し、税収と人口が大きく落ち込みました…'
-            },
-            {
-                title: 'SNSで秘境スポットが突如バズる！',
-                icon: '📸',
-                desc: '町の美しい棚田と古社がSNSで拡散され観光客が殺到！受け入れ整備を行うチャンスですが、放置すると観光公害の恐れも。',
-                opt1Text: '✨ 観光案内・駐車場を緊急整備',
+                desc: '線状降水帯による記録的豪雨で河川が氾濫し、農地と住宅地に被害が出ました。早期の復旧復興か、最小限の応急処置か決断が必要です。',
+                opt1Text: '🚜 予備費を解放し治水強化と被災者支援を徹底',
                 cost1Label: '6億円支出',
                 cost1: 6,
-                opt1Effect: { satisfaction: 4, attraction: 15, pop: 100, economy: 1.5 },
-                opt1Log: '迅速な観光整備が功を奏し、ブームを一過性で終わらせずリピーター獲得に成功！',
-                opt2Text: '放置する（ゴミ問題・渋滞発生）',
-                cost2Label: '魅力UP/満足度DOWN',
-                opt2Effect: { satisfaction: -12, attraction: 6, pop: -50 },
-                opt2Log: '観光客のマナー問題や渋滞で地元住民から苦情が殺到してしまいました…'
+                satis1: 6,
+                attr1: 1,
+                pop1: 0,
+                opt2Text: '💸 国の補助待ちとし応急処置にとどめる',
+                cost2Label: '満足度-14 / 人口減',
+                satis2: -14,
+                attr2: -5,
+                pop2: -50
+            },
+            {
+                id: 'clinic_close',
+                badge: '🩺 緊急事態・SDGs目標3（地域医療維持）',
+                title: '地域診療所の医師不足危機',
+                icon: '🚑',
+                desc: '町唯一の総合診療所の医師が定年退職を迎え、後任が見つかりません。このままでは無医村化の危機に陥ります。',
+                opt1Text: '🩺 奨学金制度と医師招聘手当を緊急創設する',
+                cost1Label: '5億円支出',
+                cost1: 5,
+                satis1: 6,
+                attr1: 2,
+                pop1: 0,
+                opt2Text: '🚌 隣接市の病院への遠距離通院を案内する',
+                cost2Label: '満足度-13 / 人口減',
+                satis2: -13,
+                attr2: -4,
+                pop2: -45
             }
         ];
 
-        // ページ読み込み時
-        window.addEventListener('DOMContentLoaded', () => {
-            updateUI();
-            updateAdvisor('welcome');
-            generateDynamicVoices();
-        });
-
-        // 🚩 オープニング画面からゲーム画面へ切り替え
-        function startGame() {
-            const intro = document.getElementById('intro-screen');
-            const game = document.getElementById('game-screen');
-            intro.classList.add('hidden');
-            game.classList.remove('hidden');
-            game.classList.add('animate-slide-in');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            showToast('2026年、知事に就任しました！');
-        }
-
-        // 📖 ゲーム中いつでもルール説明画面を確認できるようにする
-        function showIntro() {
-            const intro = document.getElementById('intro-screen');
-            const game = document.getElementById('game-screen');
-            const startBtn = intro.querySelector('button');
-            if (startBtn) {
-                startBtn.innerHTML = '<span>▶️</span> ゲームに戻る';
+        // プレイヤーが選んだ政策に連動して発生するSDGs課題
+        const POLICY_SDGS_EVENTS = {
+            tourism: {
+                id: 'sdgs_overtourism',
+                badge: '🌍 SDGs課題発生・目標12（つくる責任つかう責任）',
+                title: 'オーバーツーリズムとごみ・交通渋滞問題',
+                icon: '🗑️',
+                desc: '観光施策の成功で訪問客が急増した一方、ごみのポイ捨てや生活道路の渋滞が発生し、住民から不満の声が上がっています！',
+                opt1Text: '♻️ 観光税導入とスマートごみ箱・周遊バス整備',
+                cost1Label: '4億円支出 / 魅力+4',
+                cost1: 4,
+                satis1: 6,
+                attr1: 4,
+                pop1: 0,
+                opt2Text: '🙈 観光客の増加を優先し規制は見送る',
+                cost2Label: '満足度-12 / 魅力-3',
+                satis2: -12,
+                attr2: -3,
+                pop2: -25
+            },
+            energy: {
+                id: 'sdgs_forest',
+                badge: '🌍 SDGs課題発生・目標15（陸の豊かさも守ろう）',
+                title: '再エネ開発と里山森林保全の対立',
+                icon: '🌲',
+                desc: '再生可能エネルギー施設の拡大に伴い、一部で森林伐採や景観悪化への懸念が噴出。「環境のための開発が自然を壊す」と議論になっています。',
+                opt1Text: '🌳 環境アセス厳格化と里山再生プロジェクト実施',
+                cost1Label: '5億円支出 / 魅力+5',
+                cost1: 5,
+                satis1: 6,
+                attr1: 5,
+                pop1: 0,
+                opt2Text: '⚡ 発電効率と税収を優先し開発を続行する',
+                cost2Label: '満足度-11 / 魅力-6',
+                satis2: -11,
+                attr2: -6,
+                pop2: -20
+            },
+            telework: {
+                id: 'sdgs_digital_divide',
+                badge: '🌍 SDGs課題発生・目標10（人や国の不平等をなくそう）',
+                title: '移住者増加に伴うデジタル・世代間格差',
+                icon: '📱',
+                desc: 'IT移住者が増え街のデジタル化が進む一方、スマホや行政アプリを使えない高齢住民が取り残され、地域コミュニティに分断が生じています。',
+                opt1Text: '🤝 高齢者向けスマホ教室と多世代交流サロン開設',
+                cost1Label: '4億円支出 / 満足度+7',
+                cost1: 4,
+                satis1: 7,
+                attr1: 3,
+                pop1: 10,
+                opt2Text: '💻 効率的なオンライン行政化をそのまま進める',
+                cost2Label: '満足度-12',
+                satis2: -12,
+                attr2: -2,
+                pop2: -20
+            },
+            agri: {
+                id: 'sdgs_fertilizer',
+                badge: '🌍 SDGs課題発生・目標6/14（水質・生態系保全）',
+                title: '増産に伴う農薬・化学肥料の河川流出懸念',
+                icon: '🐟',
+                desc: '農業ブランドの生産拡大により収益が伸びた反面、清流の富栄養化と生態系への影響が指摘されています。有機農法への転換が問われています。',
+                opt1Text: '🌾 オーガニック農法転換と清流保全への補助',
+                cost1Label: '4億円支出 / 魅力+5',
+                cost1: 4,
+                satis1: 5,
+                attr1: 5,
+                pop1: 0,
+                opt2Text: '🏭 収穫量維持のため従来の慣行農法を続ける',
+                cost2Label: '魅力-7 / 満足度-8',
+                satis2: -8,
+                attr2: -7,
+                pop2: -15
+            },
+            youth: {
+                id: 'sdgs_nursery_staff',
+                badge: '🌍 SDGs課題発生・目標8（働きがいも経済成長も）',
+                title: '子育て支援拡大による保育士・教員の過重労働',
+                icon: '🏫',
+                desc: '子育て世帯の転入が増えたことで保育・教育現場の業務が急増し、現場スタッフの離職リスクが高まっています。',
+                opt1Text: '👩‍🏫 保育士・教員の処遇改善とICT業務支援導入',
+                cost1Label: '5億円支出 / 満足度+7',
+                cost1: 5,
+                satis1: 7,
+                attr1: 2,
+                pop1: 15,
+                opt2Text: '📋 現場の工夫で乗り切るよう要請する',
+                cost2Label: '満足度-11 / 人口減',
+                satis2: -11,
+                attr2: -2,
+                pop2: -30
             }
-            game.classList.add('hidden');
-            intro.classList.remove('hidden');
-            intro.classList.add('animate-slide-in');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        /**
+         * ==========================================
+         * 5. サウンドエフェクト（Web Audio API）
+         * ==========================================
+         */
+        let audioCtx = null;
+        function playSE(type) {
+            if (!state.soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (type === 'policy') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(554.37, now + 0.08);
+                    osc.frequency.setValueAtTime(659.25, now + 0.16);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+                    osc.start(now);
+                    osc.stop(now + 0.32);
+                } else if (type === 'crisis') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(160, now + 0.25);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'error') {
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(180, now);
+                    osc.frequency.linearRampToValueAtTime(130, now + 0.18);
+                    gain.gain.setValueAtTime(0.07, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'win') {
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.type = 'triangle';
+                        o.connect(g);
+                        g.connect(audioCtx.destination);
+                        o.frequency.setValueAtTime(freq, now + idx * 0.11);
+                        g.gain.setValueAtTime(0.1, now + idx * 0.11);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.35);
+                        o.start(now + idx * 0.11);
+                        o.stop(now + idx * 0.11 + 0.35);
+                    });
+                }
+            } catch (e) {
+                // 音声再生エラーは無視して進行
+            }
         }
 
-        // タブ切り替え
-        function switchFeedbackTab(tabName) {
-            gameState.activeTab = tabName;
-            const btnAdvisor = document.getElementById('tab-btn-advisor');
-            const btnCitizens = document.getElementById('tab-btn-citizens');
-            const contentAdvisor = document.getElementById('advisor-tab-content');
-            const contentCitizens = document.getElementById('citizens-tab-content');
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.textContent = state.soundEnabled ? '🔊 音ON' : '🔇 音OFF';
+            if (state.soundEnabled) playSE('click');
+        }
+
+        /**
+         * ==========================================
+         * 6. 画面遷移・初期化ロジック
+         * ==========================================
+         */
+        function startGame() {
+            playSE('policy');
+            document.getElementById('intro-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            updateAllUI();
+        }
+
+        function showIntro() {
+            playSE('click');
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('intro-screen').classList.remove('hidden');
+        }
+
+        function resetGameState() {
+            state = {
+                year: START_YEAR,
+                population: INITIAL_POPULATION,
+                prevPopulation: INITIAL_POPULATION,
+                budget: INITIAL_BUDGET,
+                attraction: 10,
+                satisfaction: 10,
+                taxMode: 'normal',
+                bonuses: {
+                    birthRate: 0,
+                    taxBoost: 0,
+                    retention: 0,
+                },
+                policyCounts: {},
+                lastPolicyKey: null,
+                triggeredSdgs: [],
+                currentCrisis: null,
+                isGameOver: false,
+                soundEnabled: state.soundEnabled
+            };
+
+            // 回覧板リセット
+            const logContainer = document.getElementById('log-container');
+            logContainer.innerHTML = `<div class="p-1.5 bg-stone-50 rounded text-stone-600 border-l-2 border-stone-300 font-japanese">【2026年】人口800人・予算8億円・魅力10pt・満足度10%という崖っぷちから新知事に就任しました！</div>`;
+
+            // 住民の声初期メッセージ
+            updateCitizenVoices([
+                { role: '商店街の店主', icon: '🏪', text: 'シャッター通りが増えて活気がありません…新知事の手腕に期待しています。' },
+                { role: '子育て中の親', icon: '👶', text: '若い世代が定住できる仕事や支援がないと、街から人が減る一方です。' },
+                { role: '地元高校生', icon: '🎒', text: '卒業したら都会に出るしかないのかな…この街の魅力をもっと作りたい！' }
+            ]);
+        }
+
+        function restartGame() {
+            playSE('click');
+            document.getElementById('result-modal').classList.add('hidden');
+            resetGameState();
+            updateAllUI();
+        }
+
+        /**
+         * ==========================================
+         * 7. 税率コントロール & 年間税収計算
+         * ==========================================
+         */
+        function calculateAnnualTaxIncome() {
+            // 小規模自治体向けの地方交付税・基礎税収（1.5億円）＋人口・魅力度・施策ボーナス
+            const baseTax = 1.5 + (state.population / 1000) * 1.1 + (state.attraction * 0.035) + (state.bonuses.taxBoost * 0.85);
+            let multiplier = 1.0;
+            if (state.taxMode === 'low') multiplier = 0.72;
+            if (state.taxMode === 'high') multiplier = 1.28;
+            return Math.max(1, Math.round(baseTax * multiplier * 10) / 10);
+        }
+
+        function setTaxMode(mode) {
+            if (state.isGameOver) return;
+            playSE('click');
+            state.taxMode = mode;
+
+            const labels = {
+                low: { text: '減税モード（住民好評・移住促進）', color: 'text-kikyo' },
+                normal: { text: '標準税率（バランス重視）', color: 'text-matsuba' },
+                high: { text: '増税モード（税収+28%・不満増）', color: 'text-shunuri' }
+            };
+
+            const labelEl = document.getElementById('tax-status-label');
+            labelEl.textContent = labels[mode].text;
+            labelEl.className = `text-[10px] font-bold ${labels[mode].color}`;
+
+            ['low', 'normal', 'high'].forEach(m => {
+                const btn = document.getElementById(`tax-btn-${m}`);
+                if (m === mode) {
+                    btn.className = 'py-1.5 px-2 rounded-lg bg-kikyo text-white border border-kikyo font-japanese text-[11px] font-bold shadow-sm transition active:scale-95';
+                    btn.querySelector('span').className = 'text-[9px] text-stone-200';
+                } else {
+                    btn.className = 'py-1.5 px-2 rounded-lg bg-white border border-stone-300 font-japanese text-[11px] hover:bg-stone-50 transition active:scale-95';
+                    btn.querySelector('span').className = 'text-[9px] text-stone-500';
+                }
+            });
+
+            updateAllUI();
+            showToast(`税率を「${mode === 'low' ? '減税' : mode === 'high' ? '増税' : '標準'}」に変更しました`);
+        }
+
+        /**
+         * ==========================================
+         * 8. 施策の実行 & 年次進行シミュレーション
+         * ==========================================
+         */
+        function executePolicy(policyKey) {
+            if (state.isGameOver || state.currentCrisis) return;
+            const policy = POLICIES[policyKey];
+            if (!policy) return;
+
+            if (state.budget < policy.cost) {
+                playSE('error');
+                showToast(`予算が足りません！（必要: ${policy.cost}億円 / 現在: ${state.budget.toFixed(1)}億円）`);
+                return;
+            }
+
+            playSE('policy');
+            state.budget = Math.round((state.budget - policy.cost) * 10) / 10;
+            spawnFloatNumber('card-budget', `-${policy.cost}億円`, false);
+
+            // 同一施策の連打による効果逓減（4回目以降少しずつ効果が薄れる）
+            const count = (state.policyCounts[policyKey] || 0) + 1;
+            state.policyCounts[policyKey] = count;
+            state.lastPolicyKey = policyKey;
+            const efficiency = count <= 3 ? 1.0 : Math.max(0.45, 1.0 - (count - 3) * 0.15);
+
+            const popGain = Math.round(policy.popInstant * efficiency);
+            const attrGain = Math.max(1, Math.round(policy.attraction * efficiency));
+            const satisGain = Math.max(1, Math.round(policy.satisfaction * efficiency));
+
+            state.population += popGain;
+            state.attraction = Math.min(100, state.attraction + attrGain);
+            state.satisfaction = Math.min(100, state.satisfaction + satisGain);
+
+            state.bonuses.birthRate += policy.birthRateBonus * efficiency;
+            state.bonuses.taxBoost += policy.taxBoost * efficiency;
+            state.bonuses.retention += policy.retentionBonus * efficiency;
+
+            if (popGain > 0) spawnFloatNumber('card-pop', `+${popGain}人`, true);
+            if (attrGain > 0) spawnFloatNumber('card-attraction', `+${attrGain}pt`, true);
+            if (satisGain > 0) spawnFloatNumber('card-satisfaction', `+${satisGain}%`, true);
+
+            const diminishNote = count > 3 ? `（同施策${count}回目のため効果やや逓減）` : '';
+            addLog(state.year, `【施策実行】${policy.name}を実施！${policy.log}${diminishNote}`, 'policy');
+
+            if (policy.voice) {
+                prependCitizenVoice(policy.voice);
+            }
+
+            advanceOneYear();
+        }
+
+        function nextYear() {
+            if (state.isGameOver || state.currentCrisis) return;
+            playSE('click');
+            state.lastPolicyKey = null;
+            addLog(state.year, '新規の大型施策は見送り、既存事業の維持と財政蓄積に努めました。', 'normal');
+            advanceOneYear();
+        }
+
+        function advanceOneYear() {
+            state.prevPopulation = state.population;
+
+            // 1. 年間税収の加算
+            const annualIncome = calculateAnnualTaxIncome();
+            state.budget = Math.round((state.budget + annualIncome) * 10) / 10;
+            setTimeout(() => {
+                spawnFloatNumber('card-budget', `+${annualIncome.toFixed(1)}億円`, true);
+            }, 250);
+
+            // 2. 人口の自然増減（少子高齢化ベース -2.4% ＋ 魅力度・満足度・施策ボーナス）
+            let growthRate = -0.024 + state.bonuses.birthRate + state.bonuses.retention;
+
+            // 魅力度と満足度が高いと移住・定住が加速
+            if (state.attraction >= 60) growthRate += 0.014;
+            else if (state.attraction >= 35) growthRate += 0.006;
+
+            if (state.satisfaction >= 65) growthRate += 0.014;
+            else if (state.satisfaction >= 35) growthRate += 0.005;
+            else if (state.satisfaction < 10) growthRate -= 0.008;
+
+            // 税率による影響
+            if (state.taxMode === 'low') {
+                growthRate += 0.008;
+                state.satisfaction = Math.min(100, state.satisfaction + 2);
+            } else if (state.taxMode === 'high') {
+                growthRate -= 0.007;
+                state.satisfaction = Math.max(0, state.satisfaction - 3);
+            }
+
+            const popDelta = Math.round(state.population * growthRate);
+            state.population = Math.max(200, state.population + popDelta);
+
+            // 3. 魅力度・満足度の経年風化（現状維持だけでは少しずつ低下）
+            if (state.attraction > 12) {
+                state.attraction = Math.max(10, state.attraction - 1);
+            }
+            if (state.satisfaction > 12) {
+                state.satisfaction = Math.max(10, state.satisfaction - 1);
+            }
+
+            // 4. 年度進行アニメーション
+            state.year += 1;
+            const yearEl = document.getElementById('current-year');
+            yearEl.classList.remove('animate-year-change');
+            void yearEl.offsetWidth;
+            yearEl.classList.add('animate-year-change');
+
+            // 5. 2050年到達チェック
+            if (state.year >= END_YEAR) {
+                updateAllUI();
+                setTimeout(() => {
+                    endGame();
+                }, 400);
+                return;
+            }
+
+            // 6. 緊急危機・SDGs課題の抽選（38%の確率で発生）
+            if (state.year > START_YEAR + 1 && Math.random() < 0.38) {
+                triggerCrisisOrSdgsEvent();
+            }
+
+            updateAllUI();
+        }
+
+        /**
+         * ==========================================
+         * 9. 緊急危機 & 政策連動型SDGs課題モーダル制御
+         * ==========================================
+         */
+        function triggerCrisisOrSdgsEvent() {
+            let selectedEvent = null;
+
+            // 直前に実行した政策に対応する未発生のSDGs課題があれば優先的に発生（65%）
+            if (
+                state.lastPolicyKey &&
+                POLICY_SDGS_EVENTS[state.lastPolicyKey] &&
+                !state.triggeredSdgs.includes(POLICY_SDGS_EVENTS[state.lastPolicyKey].id) &&
+                Math.random() < 0.65
+            ) {
+                selectedEvent = POLICY_SDGS_EVENTS[state.lastPolicyKey];
+                state.triggeredSdgs.push(selectedEvent.id);
+            } else {
+                const idx = Math.floor(Math.random() * GENERAL_CRISES.length);
+                selectedEvent = GENERAL_CRISES[idx];
+            }
+
+            state.currentCrisis = selectedEvent;
+            playSE('crisis');
+
+            document.getElementById('crisis-badge-header').textContent = selectedEvent.badge;
+            document.getElementById('crisis-title').textContent = selectedEvent.title;
+            document.getElementById('crisis-icon').textContent = selectedEvent.icon;
+            document.getElementById('crisis-desc').textContent = selectedEvent.desc;
+            document.getElementById('crisis-opt1-text').textContent = selectedEvent.opt1Text;
+            document.getElementById('crisis-cost1').textContent = selectedEvent.cost1Label;
+            document.getElementById('crisis-opt2-text').textContent = selectedEvent.opt2Text;
+            document.getElementById('crisis-cost2').textContent = selectedEvent.cost2Label;
+
+            const opt1Btn = document.getElementById('crisis-opt1');
+            if (state.budget < selectedEvent.cost1) {
+                opt1Btn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                opt1Btn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+
+            document.getElementById('crisis-modal').classList.remove('hidden');
+        }
+
+        function resolveCrisis(choice) {
+            const crisis = state.currentCrisis;
+            if (!crisis) return;
+
+            if (choice === 1) {
+                if (state.budget < crisis.cost1) {
+                    playSE('error');
+                    showToast(`予算不足のためこの選択肢は選べません！（必要: ${crisis.cost1}億円）`);
+                    return;
+                }
+                playSE('policy');
+                state.budget = Math.round((state.budget - crisis.cost1) * 10) / 10;
+                state.satisfaction = Math.min(100, Math.max(0, state.satisfaction + (crisis.satis1 || 0)));
+                state.attraction = Math.min(100, Math.max(0, state.attraction + (crisis.attr1 || 0)));
+                if (crisis.pop1) {
+                    state.population += crisis.pop1;
+                    spawnFloatNumber('card-pop', `+${crisis.pop1}人`, true);
+                }
+                spawnFloatNumber('card-budget', `-${crisis.cost1}億円`, false);
+                addLog(state.year, `【課題解決】「${crisis.title}」に対し迅速な予算投入を決断！地域の信頼と持続可能性を守りました。`, 'policy');
+            } else {
+                playSE('error');
+                state.satisfaction = Math.min(100, Math.max(0, state.satisfaction + (crisis.satis2 || 0)));
+                state.attraction = Math.min(100, Math.max(0, state.attraction + (crisis.attr2 || 0)));
+                if (crisis.pop2) {
+                    const scaledPopLoss = Math.round(crisis.pop2 * 0.5);
+                    state.population = Math.max(200, state.population + scaledPopLoss);
+                    spawnFloatNumber('card-pop', `${scaledPopLoss}人`, false);
+                }
+                addLog(state.year, `【危機発生】「${crisis.title}」への予算投入を見送り、地域の評価と満足度が低下しました…`, 'crisis');
+            }
+
+            state.currentCrisis = null;
+            document.getElementById('crisis-modal').classList.add('hidden');
+            updateAllUI();
+        }
+
+        /**
+         * ==========================================
+         * 10. UI描画更新・ご意見番・住民の声・景観モニター
+         * ==========================================
+         */
+        function updateAllUI() {
+            // 年度
+            const remaining = Math.max(0, END_YEAR - state.year);
+            document.getElementById('current-year').textContent = `${state.year} 年`;
+            document.getElementById('remaining-years').textContent = `（残り ${remaining} 年）`;
+
+            // 人口
+            document.getElementById('population').textContent = `${state.population.toLocaleString()} 人`;
+            const popDiff = state.population - state.prevPopulation;
+            const popChangeEl = document.getElementById('pop-change');
+            popChangeEl.textContent = `前年比 ${popDiff >= 0 ? '+' : ''}${popDiff.toLocaleString()}人`;
+            popChangeEl.className = `text-[10px] font-bold ${popDiff >= 0 ? 'text-matsuba' : 'text-shunuri'}`;
+
+            // 予算 & 年税収
+            document.getElementById('budget').textContent = `${state.budget.toFixed(1)} 億円`;
+            const nextTax = calculateAnnualTaxIncome();
+            document.getElementById('tax-income').textContent = `年税収 +${nextTax.toFixed(1)}億円`;
+
+            // 魅力度
+            document.getElementById('attraction').textContent = `${state.attraction} pt`;
+            document.getElementById('attraction-bar').style.width = `${state.attraction}%`;
+
+            // 満足度
+            document.getElementById('satisfaction').textContent = `${state.satisfaction} %`;
+            document.getElementById('satisfaction-bar').style.width = `${state.satisfaction}%`;
+
+            // 政策ボタンの予算可否表示更新
+            document.querySelectorAll('.policy-btn').forEach(btn => {
+                const cost = Number(btn.getAttribute('data-cost'));
+                const badge = btn.querySelector('.cost-badge');
+                if (state.budget < cost) {
+                    btn.classList.add('opacity-55');
+                    badge.className = 'cost-badge inline-block bg-stone-200 text-stone-500 text-xs font-bold px-2.5 py-1 rounded-lg border border-stone-300';
+                } else {
+                    btn.classList.remove('opacity-55');
+                    badge.className = 'cost-badge inline-block bg-amber-100 text-stone-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-200 shadow-xs';
+                }
+            });
+
+            updateAdvisor();
+            updateTownVisual();
+            generateContextualCitizenVoices();
+        }
+
+        function updateAdvisor() {
+            const avatar = document.getElementById('advisor-avatar');
+            const name = document.getElementById('advisor-name');
+            const role = document.getElementById('advisor-role');
+            const box = document.getElementById('advisor-box');
+            const speech = document.getElementById('advisor-speech');
+
+            if (state.year === START_YEAR && state.satisfaction <= 15 && state.attraction <= 15) {
+                avatar.innerHTML = ADVISOR_AVATARS.aoi;
+                name.textContent = '秘書あおい';
+                role.textContent = '政策補佐';
+                box.style.borderLeftColor = '#2B3A67';
+                speech.textContent = `知事、就任おめでとうございます！人口800人・予算8億円・魅力10pt・満足度10%とまさに崖っぷちのスタートです。まずは低予算で実行できる「農林水産(5億)」や「IT誘致(6億)」から再建を始めましょう！`;
+            } else if (state.budget < 5) {
+                avatar.innerHTML = ADVISOR_AVATARS.kuroda;
+                name.textContent = '財政課長・黒田';
+                role.textContent = '財政監査';
+                box.style.borderLeftColor = '#C78800';
+                speech.textContent = `知事、手元資金が${state.budget.toFixed(1)}億円まで減っています！無理な出費を控え、税収が貯まるのを待つか一時的な「増税」もご検討ください。`;
+            } else if (state.satisfaction < 35) {
+                avatar.innerHTML = ADVISOR_AVATARS.umeko;
+                name.textContent = '自治会長・梅子';
+                role.textContent = '住民代表';
+                box.style.borderLeftColor = '#C8392B';
+                speech.textContent = `住民の不満が高まっていますよ…！「地域医療」や「公共交通」で暮らしを支えるか、「減税」で負担を軽くしてあげてくださいな。`;
+            } else if (state.population < 750) {
+                avatar.innerHTML = ADVISOR_AVATARS.aoi;
+                name.textContent = '秘書あおい';
+                role.textContent = '政策補佐';
+                box.style.borderLeftColor = '#2B3A67';
+                speech.textContent = `人口減少に歯止めがかかっていません！「移住・IT拠点誘致」や「子育て支援」「探究校創設」で若い世代を呼び込みましょう！`;
+            } else if (state.attraction < 45) {
+                avatar.innerHTML = ADVISOR_AVATARS.ryoma;
+                name.textContent = '観光大使・龍馬';
+                role.textContent = '地域PR';
+                box.style.borderLeftColor = '#C78800';
+                speech.textContent = `この街には素晴らしい資源が眠っています！「観光・特産銘菓」や「伝統芸能・祭り復元」で全国に魅力を発信しましょうぜよ！`;
+            } else if (state.population >= 2500 && state.satisfaction >= 75) {
+                avatar.innerHTML = ADVISOR_AVATARS.aoi;
+                name.textContent = '秘書あおい';
+                role.textContent = '政策補佐';
+                box.style.borderLeftColor = '#2C4F32';
+                speech.textContent = `素晴らしい手腕です知事！人口も大きく回復し、住民の笑顔が溢れています。この勢いで2050年の「伝説の自治体」を目指しましょう！`;
+            } else {
+                avatar.innerHTML = ADVISOR_AVATARS.kanzaki;
+                name.textContent = '戦略顧問・神崎';
+                role.textContent = '地方創生分析';
+                box.style.borderLeftColor = '#2B3A67';
+                speech.textContent = `順調な街づくりです。魅力度(${state.attraction}pt)と満足度(${state.satisfaction}%)の双方を70以上に保つと、人口が自律的に増え始めますよ。`;
+            }
+        }
+
+        function switchFeedbackTab(tab) {
+            playSE('click');
+            const advisorBtn = document.getElementById('tab-btn-advisor');
+            const citizensBtn = document.getElementById('tab-btn-citizens');
+            const advisorContent = document.getElementById('advisor-tab-content');
+            const citizensContent = document.getElementById('citizens-tab-content');
             const badge = document.getElementById('citizen-badge');
 
-            if (tabName === 'advisor') {
-                btnAdvisor.className = "py-1.5 px-3 border-b-2 border-kikyo font-bold text-kikyo flex items-center gap-1 transition";
-                btnCitizens.className = "py-1.5 px-3 border-b-2 border-transparent text-stone-500 font-medium hover:text-stone-800 flex items-center gap-1 transition relative";
-                contentAdvisor.classList.remove('hidden');
-                contentCitizens.classList.add('hidden');
+            if (tab === 'advisor') {
+                advisorBtn.className = 'py-1.5 px-3 border-b-2 border-kikyo font-bold text-kikyo flex items-center gap-1 transition';
+                citizensBtn.className = 'py-1.5 px-3 border-b-2 border-transparent text-stone-500 font-medium hover:text-stone-800 flex items-center gap-1 transition relative';
+                advisorContent.classList.remove('hidden');
+                citizensContent.classList.add('hidden');
             } else {
-                btnCitizens.className = "py-1.5 px-3 border-b-2 border-shunuri font-bold text-shunuri flex items-center gap-1 transition relative";
-                btnAdvisor.className = "py-1.5 px-3 border-b-2 border-transparent text-stone-500 font-medium hover:text-stone-800 flex items-center gap-1 transition";
-                contentCitizens.classList.remove('hidden');
-                contentAdvisor.classList.add('hidden');
+                citizensBtn.className = 'py-1.5 px-3 border-b-2 border-shunuri font-bold text-shunuri flex items-center gap-1 transition relative';
+                advisorBtn.className = 'py-1.5 px-3 border-b-2 border-transparent text-stone-500 font-medium hover:text-stone-800 flex items-center gap-1 transition';
+                citizensContent.classList.remove('hidden');
+                advisorContent.classList.add('hidden');
                 if (badge) badge.classList.add('hidden');
             }
         }
 
-        // 年間税収の計算（億円・小数第1位まで）
-        function calculateAnnualTax() {
-            // 人口1000人あたり約1億円をベースに、魅力度と経済ブーストを加味
-            const baseTax = (gameState.population / 1000) * 0.9 + (gameState.attraction * 0.03) + gameState.economyBoost;
-            let multiplier = 1.0;
-            if (gameState.taxMode === 'low') multiplier = 0.75;
-            if (gameState.taxMode === 'high') multiplier = 1.3;
-            return Math.max(1, Math.round(baseTax * multiplier * 10) / 10);
-        }
-
-        // 💬 住民の声をその都度ダイナミックにランダム抽出・生成する関数
-        function generateDynamicVoices() {
-            const voiceList = document.getElementById('citizens-voice-list');
-            if (!voiceList) return;
-
-            const pool = [];
-
-            // 1. 税率に関する声
-            if (gameState.taxMode === 'low') {
-                pool.push(
-                    { icon: '🛍️', role: '商店街の店主（50代）', text: '「減税のおかげでお買い物を増やすお客さんが増えたよ！ありがたいねぇ。」', type: 'positive' },
-                    { icon: '🏭', role: '地元の町工場社長', text: '「減税措置で手元に残る資金が増えた。新しい機器を導入してみようか。」', type: 'positive' }
-                );
-            } else if (gameState.taxMode === 'high') {
-                pool.push(
-                    { icon: '🛒', role: '主婦（30代）', text: '「増税でスーパーでの買い物が厳しい…集めた税金は本当に市民のために使われてるの？」', type: 'negative' },
-                    { icon: '👔', role: '若手サラリーマン', text: '「隣の市より税金が高いなら、引越しも考えちゃいますね…。」', type: 'negative' }
-                );
-            } else {
-                pool.push(
-                    { icon: '🚲', role: '会社員（40代）', text: '「税率は標準的だね。しっかり公共サービスに還元してくれれば満足だよ。」', type: 'neutral' }
-                );
-            }
-
-            // 2. 満足度に応じた声
-            if (gameState.satisfaction >= 65) {
-                pool.push(
-                    { icon: '👵', role: '地元のシニア（70代）', text: '「この街は住み心地が良いねぇ。最近は若い人たちの明るい声も聞こえて嬉しいよ。」', type: 'positive' },
-                    { icon: '🌸', role: '子育てママ（20代）', text: '「子育て環境や公共の公園が整っていて、安心してこの街で暮らせます！」', type: 'positive' }
-                );
-            } else if (gameState.satisfaction < 35) {
-                pool.push(
-                    { icon: '🚌', role: '通学中の高校生', text: '「バスの便数も減ったし遊ぶ場所もない…卒業したら絶対都会に出るつもり。」', type: 'negative' },
-                    { icon: '🏥', role: '一人暮らしの高齢者', text: '「病院や買い物の移動が不便でね…この街でずっと暮らせるか不安ですよ。」', type: 'negative' }
-                );
-            } else {
-                pool.push(
-                    { icon: '🌾', role: 'ベテラン農家（60代）', text: '「まあ住めば都だが、もう少し若い世代が戻ってくるような活気が欲しいところだなぁ。」', type: 'neutral' }
-                );
-            }
-
-            // 3. 魅力度に応じた声
-            if (gameState.attraction >= 65) {
-                pool.push(
-                    { icon: '📸', role: '移住してきたデザイナー（30代）', text: '「SNSでこの街の魅力を知って移住しました！自然も文化も最高です。」', type: 'positive' },
-                    { icon: '🍵', role: '旅館の女将', text: '「県外からの観光客がすごく増えました！お土産も飛ぶように売れています。」', type: 'positive' }
-                );
-            } else if (gameState.attraction < 30) {
-                pool.push(
-                    { icon: '🏚️', role: '駅前のカフェ店員', text: '「シャッターが閉まったお店が増えて寂しいです…観光客も全然来なくなりました。」', type: 'negative' }
-                );
-            }
-
-            // 4. 直近の施策に応じた声
-            if (gameState.lastAction && POLICIES[gameState.lastAction]) {
-                const act = gameState.lastAction;
-                const actionVoices = {
-                    youth: { icon: '👶', role: '新米パパ（30代）', text: '「子育て支援の手厚さが決め手で、もう一人子どもを持とうと夫婦で話しています！」', type: 'positive' },
-                    tourism: { icon: '🍡', role: '和菓子職人', text: '「新しい特産銘菓が大ヒット！県外の百貨店からも注文が入っています！」', type: 'positive' },
-                    infra: { icon: '🚌', role: '学生（10代）', text: '「新しい路線バスのおかげで通学がすごく楽になりました！」', type: 'positive' },
-                    telework: { icon: '💻', role: 'ITエンジニア（20代）', text: '「高速Wi-Fiと古民家オフィス、最高です！東京の会社に所属したまま移住しました。」', type: 'positive' },
-                    agri: { icon: '🍎', role: '若手就農者', text: '「ブランド化支援のおかげで農作物の単価が上がり、農業でしっかり稼げるようになりました！」', type: 'positive' },
-                    school: { icon: '🎓', role: '高校3年生', text: '「地元に魅力的な進学先ができたので、卒業後もこの街に残って学びたいです！」', type: 'positive' },
-                    medical: { icon: '🩺', role: '地域看護師', text: '「医療ネットワークが整い、夜間の急患や高齢者ケアもスムーズになりました。」', type: 'positive' },
-                    energy: { icon: '☀️', role: '環境ベンチャー代表', text: '「再エネ100%のスマートシティ構想に惹かれて、本社機能をこちらに移しました！」', type: 'positive' },
-                    culture: { icon: '🏮', role: '青年団リーダー', text: '「伝統の祭りが復活して街中が笑顔です！来年はもっと盛り上げますよ！」', type: 'positive' }
-                };
-                if (actionVoices[act]) {
-                    pool.unshift(actionVoices[act]); // 最新施策の声は先頭に入れる
-                }
-            }
-
-            // シャッフルして最大3件表示（先頭の最新施策ボイスは優先）
-            const first = gameState.lastAction ? [pool[0]] : [];
-            const rest = gameState.lastAction ? pool.slice(1) : pool;
-            rest.sort(() => Math.random() - 0.5);
-            const selected = [...first, ...rest].slice(0, 3);
-
-            voiceList.innerHTML = selected.map((v, idx) => {
-                const bgClass = v.type === 'positive' ? 'bg-emerald-50/70 border-emerald-200' :
-                                v.type === 'negative' ? 'bg-rose-50/70 border-rose-200' :
-                                'bg-stone-50 border-stone-200';
-                return `
-                    <div class="p-2 rounded-xl border ${bgClass} animate-slide-in" style="animation-delay: ${idx * 0.08}s">
-                        <div class="flex items-center gap-1.5 font-bold text-[10px] text-stone-600 mb-0.5">
-                            <span class="text-sm">${v.icon}</span>
-                            <span>${v.role}</span>
-                        </div>
-                        <div class="text-stone-800 text-[11px] leading-snug">${v.text}</div>
+        function updateCitizenVoices(voices) {
+            const list = document.getElementById('citizens-voice-list');
+            list.innerHTML = voices.map(v => `
+                <div class="bg-white/90 p-2 rounded-xl border border-stone-200/80 flex items-start gap-2 animate-slide-in">
+                    <span class="text-lg bg-amber-50 p-1 rounded-lg border border-amber-100">${v.icon}</span>
+                    <div>
+                        <div class="text-[10px] font-bold text-stone-500">${v.role}</div>
+                        <div class="text-stone-800 leading-snug">${v.text}</div>
                     </div>
+                </div>
+            `).join('');
+        }
+
+        function prependCitizenVoice(newVoice) {
+            const badge = document.getElementById('citizen-badge');
+            if (badge) badge.classList.remove('hidden');
+            const list = document.getElementById('citizens-voice-list');
+            const item = document.createElement('div');
+            item.className = 'bg-amber-50/90 p-2 rounded-xl border border-amber-200 flex items-start gap-2 animate-slide-in';
+            item.innerHTML = `
+                <span class="text-lg bg-white p-1 rounded-lg border border-amber-200">${newVoice.icon}</span>
+                <div>
+                    <div class="text-[10px] font-bold text-shunuri">${newVoice.role}（最新）</div>
+                    <div class="text-stone-800 leading-snug">${newVoice.text}</div>
+                </div>
+            `;
+            list.insertBefore(item, list.firstChild);
+            while (list.children.length > 4) {
+                list.removeChild(list.lastChild);
+            }
+        }
+
+        function generateContextualCitizenVoices() {
+            if (state.year === START_YEAR) return;
+            const voices = [];
+
+            if (state.taxMode === 'high') {
+                voices.push({ role: '自営業者', icon: '💼', text: '増税で家計や店舗の経営がやや苦しいです…早めに減税か還元策をお願いします。' });
+            } else if (state.taxMode === 'low') {
+                voices.push({ role: '共働き世帯', icon: '👨‍👩‍👦', text: '減税のおかげで手元にお金が残り、地域のお店で買い物をする余裕ができました！' });
+            }
+
+            if (state.attraction >= 70) {
+                voices.push({ role: '観光案内所スタッフ', icon: '📸', text: 'SNSでうちの街の絶景とグルメがバズっていて、移住相談も殺到しています！' });
+            } else if (state.attraction < 25) {
+                voices.push({ role: '地元大学生', icon: '🎓', text: '休日に友達と遊びに行ける場所や名物がもっと増えると嬉しいな。' });
+            }
+
+            if (state.population >= 2000) {
+                voices.push({ role: '移住3年目の家族', icon: '🏡', text: '新しいお店や子どもたちの声が増えて、本当に活気ある素敵な街になりましたね！' });
+            } else if (state.satisfaction >= 70) {
+                voices.push({ role: '地元高校生', icon: '🎒', text: '友達みんな「この街って住みやすいよね」って話してます！' });
+            } else {
+                voices.push({ role: '商店会メンバー', icon: '🍵', text: '次の施策でどんな新しい風を吹かせてくれるのか楽しみにしています。' });
+            }
+
+            updateCitizenVoices(voices.slice(0, 3));
+        }
+
+        function updateTownVisual() {
+            const box = document.getElementById('town-visual-box');
+            const tag = document.getElementById('town-status-tag');
+            const score = (state.population / 25) + state.attraction + state.satisfaction;
+
+            if (score >= 220) {
+                tag.textContent = '✨ 輝く理想郷';
+                tag.className = 'bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full font-sans text-[9px] font-bold border border-amber-300';
+                box.className = 'h-16 bg-gradient-to-b from-sky-200 via-amber-50 to-emerald-100 rounded-xl p-2 flex items-center justify-around border border-amber-300 relative overflow-hidden transition-all duration-500';
+                box.innerHTML = `
+                    <span class="text-2xl animate-sway">🌸</span>
+                    <span class="text-3xl">🏯</span>
+                    <span class="text-2xl animate-bounce-subtle">🚄</span>
+                    <span class="text-2xl">🏫</span>
+                    <span class="text-2xl animate-bounce">👨‍👩‍👧‍👦</span>
+                    <span class="text-2xl animate-sway">⚡</span>
                 `;
-            }).join('');
-
-            // 住民の声タブを開いていない場合はNEWバッジを表示
-            if (gameState.activeTab !== 'citizens') {
-                const badge = document.getElementById('citizen-badge');
-                if (badge) badge.classList.remove('hidden');
+            } else if (score >= 130) {
+                tag.textContent = '🌿 活気回復中';
+                tag.className = 'bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-sans text-[9px] font-bold';
+                box.className = 'h-16 bg-gradient-to-b from-sky-100 to-emerald-50 rounded-xl p-2 flex items-center justify-around border border-emerald-200 relative overflow-hidden transition-all duration-500';
+                box.innerHTML = `
+                    <span class="text-2xl animate-sway">🌳</span>
+                    <span class="text-2xl">🏘️</span>
+                    <span class="text-2xl animate-bounce-subtle">🚌</span>
+                    <span class="text-2xl">🏪</span>
+                    <span class="text-2xl">👪</span>
+                `;
+            } else if (score >= 70) {
+                tag.textContent = '🌥️ 再生の途上';
+                tag.className = 'bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-sans text-[9px]';
+                box.className = 'h-16 bg-gradient-to-b from-sky-100 to-amber-50 rounded-xl p-2 flex items-center justify-around border border-stone-200/80 relative overflow-hidden transition-all duration-500';
+                box.innerHTML = `
+                    <span class="text-2xl">🌲</span>
+                    <span class="text-2xl">🏠</span>
+                    <span class="text-xl">🚜</span>
+                    <span class="text-2xl">👴👵</span>
+                `;
+            } else {
+                tag.textContent = '⚠️ 過疎危機・停滞中';
+                tag.className = 'bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full font-sans text-[9px] font-bold';
+                box.className = 'h-16 bg-gradient-to-b from-slate-200 to-stone-200 rounded-xl p-2 flex items-center justify-around border border-stone-300 relative overflow-hidden transition-all duration-500';
+                box.innerHTML = `
+                    <span class="text-2xl opacity-75">🏚️</span>
+                    <span class="text-xl opacity-75">🍂</span>
+                    <span class="text-2xl opacity-80">🌲</span>
+                    <span class="text-xl opacity-75">👵</span>
+                `;
             }
         }
 
-        // 🗣️ ご意見番（アドバイザー）のメッセージ更新
-        function updateAdvisor(context) {
-            const avatarEl = document.getElementById('advisor-avatar');
-            const nameEl = document.getElementById('advisor-name');
-            const roleEl = document.getElementById('advisor-role');
-            const speechEl = document.getElementById('advisor-speech');
-            const boxEl = document.getElementById('advisor-box');
+        function addLog(year, message, type = 'normal') {
+            const container = document.getElementById('log-container');
+            const entry = document.createElement('div');
+            let styleClass = 'bg-stone-50 text-stone-600 border-stone-300';
+            if (type === 'policy') styleClass = 'bg-emerald-50/80 text-stone-800 border-matsuba';
+            if (type === 'crisis') styleClass = 'bg-rose-50 text-shunuri border-shunuri font-bold';
 
-            let advisor = {
-                avatar: '👩‍💼',
-                name: '秘書あおい',
-                role: '政策補佐',
-                borderColor: 'border-l-kikyo',
-                speech: '知事、地域のバランスを見ながら着実に施策を進めていきましょう。'
-            };
-
-            if (context === 'welcome') {
-                advisor.speech = '知事、就任おめでとうございます！2050年までの24年間で、過疎化が進むこの街を日本一のモデル地域へと再生させましょう！';
-            } else if (gameState.budget < 6) {
-                advisor = {
-                    avatar: '🧮',
-                    name: '財政課長 源さん',
-                    role: '財務管理',
-                    borderColor: 'border-l-kogane',
-                    speech: '知事、財源が底をつきかけております！一時的に「増税」を行うか、施策を控えて税収が貯まるのを待つべきですぞ！'
-                };
-            } else if (gameState.satisfaction < 30) {
-                advisor = {
-                    avatar: '🧓',
-                    name: '自治会長 梅さん',
-                    role: '住民代表',
-                    borderColor: 'border-l-shunuri',
-                    speech: '知事、住民の不満が限界に近づいていますぞ！「減税」や「医療・福祉」「公共交通」で暮らしを支えてくだされ！'
-                };
-            } else if (gameState.population < 3500) {
-                advisor = {
-                    avatar: '👩‍💼',
-                    name: '秘書あおい',
-                    role: '政策補佐',
-                    borderColor: 'border-l-shunuri',
-                    speech: '人口減少が危険水域に入っています！「移住・IT拠点誘致」や「子育て支援」で人口のV字回復を狙いましょう！'
-                };
-            } else if (context === 'tax_low') {
-                advisor = {
-                    avatar: '🧮',
-                    name: '財政課長 源さん',
-                    role: '財務管理',
-                    borderColor: 'border-l-matsuba',
-                    speech: '思い切った減税ですな！住民は喜び移住者も増えますが、毎年の税収は減りますので予算配分にはご注意を。'
-                };
-            } else if (context === 'tax_high') {
-                advisor = {
-                    avatar: '🧮',
-                    name: '財政課長 源さん',
-                    role: '財務管理',
-                    borderColor: 'border-l-kogane',
-                    speech: '増税により年間税収が30%アップしました！ただし住民満足度は下がりやすいため、集めた予算で早急に還元策を打ちましょう。'
-                };
-            } else if (context === 'tax_normal') {
-                advisor.speech = '税率を標準に戻しました。安定した財源と住民生活のバランスを保ちましょう。';
-            } else if (POLICIES[context]) {
-                const pAdvice = {
-                    youth: { avatar: '👩‍💼', name: '秘書あおい', role: '政策補佐', borderColor: 'border-l-shunuri', speech: '子育て支援は未来への最大の投資です！時間はかかりますが、着実に地域の人口基盤が強くなりますよ。' },
-                    tourism: { avatar: '👘', name: '観光協会長 美咲', role: '地域振興', borderColor: 'border-l-kogane', speech: '素晴らしい観光施策です！魅力度が上がれば県外からの移住希望者も自然と増えていきますわ。' },
-                    infra: { avatar: '👷‍♂️', name: '建設部長 健太', role: 'インフラ整備', borderColor: 'border-l-matsuba', speech: '交通網の整備完了です！暮らしやすさが向上したことで、住民の町外流出がグッと抑えられます！' },
-                    telework: { avatar: '👩‍💼', name: '秘書あおい', role: '政策補佐', borderColor: 'border-l-kikyo', speech: '低コストで即座に人口が増える優秀な施策です！移住者が定着するよう満足度も維持していきましょう。' },
-                    agri: { avatar: '👨‍🌾', name: '農協組合長 権蔵', role: '一次産業', borderColor: 'border-l-matsuba', speech: '地産ブランドの強化、感謝します！派手さは少なくとも毎年の税収をじわじわ押し上げてくれますぞ。' },
-                    school: { avatar: '👩‍🏫', name: '教育長 涼子', role: '人づくり', borderColor: 'border-l-shunuri', speech: '若者が地元で学び働ける環境こそ地方創生の要です！人口維持力が大きく高まりました。' },
-                    medical: { avatar: '🩺', name: '地域医師 誠', role: '医療福祉', borderColor: 'border-l-kikyo', speech: '医療と福祉の充実は全世代の安心に繋がります。満足度が大きく回復しましたね。' },
-                    energy: { avatar: '⚡', name: '技術顧問 博士', role: '先端政策', borderColor: 'border-l-kogane', speech: 'スマートシティ化により次世代企業からの税収と都市魅力が飛躍的に高まりました！' },
-                    culture: { avatar: '👘', name: '観光協会長 美咲', role: '地域振興', borderColor: 'border-l-shunuri', speech: '伝統文化の復興は、住民の郷土愛と観光客の満足度を同時に高める素晴らしい一手です！' }
-                };
-                advisor = pAdvice[context] || advisor;
-            } else if (gameState.population >= 8000 && gameState.satisfaction >= 75) {
-                advisor = {
-                    avatar: '👩‍💼',
-                    name: '秘書あおい',
-                    role: '政策補佐',
-                    borderColor: 'border-l-kogane',
-                    speech: '知事、素晴らしい手腕です！全国から「地方創生の奇跡」と注目されています。この調子で2050年まで駆け抜けましょう！'
-                };
-            }
-
-            avatarEl.textContent = advisor.avatar;
-            nameEl.textContent = advisor.name;
-            roleEl.textContent = advisor.role;
-            speechEl.textContent = advisor.speech;
-            boxEl.className = `washi-card rounded-2xl p-3.5 border-l-4 ${advisor.borderColor} flex items-start gap-3 shadow-md transition-all duration-300 relative overflow-hidden`;
+            entry.className = `p-1.5 rounded border-l-2 font-japanese animate-slide-in ${styleClass}`;
+            entry.textContent = `【${year}年】${message}`;
+            container.insertBefore(entry, container.firstChild);
         }
 
-        // 浮き上がる数値エフェクト
-        function showFloatingNumber(cardId, text, isPositive) {
+        function spawnFloatNumber(cardId, text, isPositive) {
             const card = document.getElementById(cardId);
             if (!card) return;
             const el = document.createElement('div');
-            el.className = `float-number ${isPositive ? 'text-emerald-600' : 'text-shunuri'}`;
+            el.className = `float-number ${isPositive ? 'text-matsuba' : 'text-shunuri'}`;
             el.textContent = text;
             card.appendChild(el);
             setTimeout(() => {
                 if (el.parentNode) el.parentNode.removeChild(el);
-            }, 1200);
+            }, 1250);
         }
 
-        // トースト通知
         let toastTimer = null;
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -1009,405 +1600,77 @@
             toastTimer = setTimeout(() => {
                 toast.classList.remove('opacity-100');
                 toast.classList.add('opacity-0');
-            }, 2500);
+            }, 2400);
         }
 
-        // 回覧板（ログ）に追記
-        function addLog(text, type = 'normal') {
-            const container = document.getElementById('log-container');
-            const entry = document.createElement('div');
-            let borderClass = 'border-stone-300 bg-stone-50 text-stone-700';
-            if (type === 'policy') borderClass = 'border-kikyo bg-blue-50/60 text-stone-800';
-            if (type === 'crisis') borderClass = 'border-shunuri bg-rose-50/80 text-shunuri font-bold';
-            if (type === 'good') borderClass = 'border-matsuba bg-emerald-50/70 text-matsuba font-bold';
-
-            entry.className = `p-1.5 rounded border-l-2 font-japanese animate-slide-in ${borderClass}`;
-            entry.textContent = `【${gameState.year}年】${text}`;
-            container.insertBefore(entry, container.firstChild);
-        }
-
-        // 税率モード変更
-        function setTaxMode(mode) {
-            if (gameState.isGameOver) return;
-            if (gameState.taxMode === mode) return;
-
-            gameState.taxMode = mode;
-            const btnLow = document.getElementById('tax-btn-low');
-            const btnNormal = document.getElementById('tax-btn-normal');
-            const btnHigh = document.getElementById('tax-btn-high');
-            const label = document.getElementById('tax-status-label');
-
-            // ボタンスタイルリセット
-            const inactiveClass = "py-1.5 px-2 rounded-lg bg-white border border-stone-300 font-japanese text-[11px] hover:bg-stone-50 transition active:scale-95 text-stone-800";
-            btnLow.className = inactiveClass;
-            btnNormal.className = inactiveClass;
-            btnHigh.className = inactiveClass;
-            btnLow.querySelector('span').className = "text-[9px] text-stone-500";
-            btnNormal.querySelector('span').className = "text-[9px] text-stone-500";
-            btnHigh.querySelector('span').className = "text-[9px] text-stone-500";
-
-            if (mode === 'low') {
-                btnLow.className = "py-1.5 px-2 rounded-lg bg-matsuba text-white border border-matsuba font-japanese text-[11px] font-bold shadow-sm transition active:scale-95";
-                btnLow.querySelector('span').className = "text-[9px] text-emerald-100";
-                label.textContent = "減税モード（移住・満足度UP）";
-                label.className = "text-[10px] text-matsuba font-bold";
-                showToast("減税を実施！住民の満足度と移住魅力が高まります");
-                updateAdvisor('tax_low');
-            } else if (mode === 'high') {
-                btnHigh.className = "py-1.5 px-2 rounded-lg bg-shunuri text-white border border-shunuri font-japanese text-[11px] font-bold shadow-sm transition active:scale-95";
-                btnHigh.querySelector('span').className = "text-[9px] text-rose-100";
-                label.textContent = "増税モード（税収+30% / 満足度減）";
-                label.className = "text-[10px] text-shunuri font-bold";
-                showToast("増税を実施！毎年の税収が増加しますが住民負担が増えます");
-                updateAdvisor('tax_high');
-            } else {
-                btnNormal.className = "py-1.5 px-2 rounded-lg bg-kikyo text-white border border-kikyo font-japanese text-[11px] font-bold shadow-sm transition active:scale-95";
-                btnNormal.querySelector('span').className = "text-[9px] text-stone-200";
-                label.textContent = "標準税率";
-                label.className = "text-[10px] text-kikyo font-bold";
-                showToast("税率を標準に戻しました");
-                updateAdvisor('tax_normal');
-            }
-
-            generateDynamicVoices();
-            updateUI();
-        }
-
-        // 施策の実行
-        function executePolicy(policyKey) {
-            if (gameState.isGameOver) return;
-            const policy = POLICIES[policyKey];
-            if (!policy) return;
-
-            if (gameState.budget < policy.cost) {
-                showToast(`⚠️ 予算が足りません！（必要: ${policy.cost}億円 / 現在: ${gameState.budget.toFixed(1)}億円）`);
-                return;
-            }
-
-            // 予算消費と即時効果の適用
-            gameState.budget = Math.round((gameState.budget - policy.cost) * 10) / 10;
-            gameState.population += policy.popImmediate;
-            gameState.attraction = Math.min(100, Math.max(0, gameState.attraction + policy.attraction));
-            gameState.satisfaction = Math.min(100, Math.max(0, gameState.satisfaction + policy.satisfaction));
-            gameState.youthBoost += policy.youthBoost;
-            gameState.economyBoost += policy.economyBoost;
-            gameState.retentionBoost += policy.retentionBoost;
-            gameState.lastAction = policyKey;
-
-            // フローティング数値表示
-            showFloatingNumber('card-budget', `-${policy.cost}億円`, false);
-            if (policy.popImmediate > 0) showFloatingNumber('card-pop', `+${policy.popImmediate}人`, true);
-            if (policy.attraction > 0) showFloatingNumber('card-attraction', `+${policy.attraction}pt`, true);
-            if (policy.satisfaction > 0) showFloatingNumber('card-satisfaction', `+${policy.satisfaction}%`, true);
-
-            addLog(`【施策】${policy.name}を実施（-${policy.cost}億円）。${policy.log}`, 'policy');
-            updateAdvisor(policy.advisorTag);
-            generateDynamicVoices();
-
-            // 1年経過処理へ
-            advanceYear(policy.popImmediate);
-        }
-
-        // 施策なしで次の年へ
-        function nextYear() {
-            if (gameState.isGameOver) return;
-            gameState.lastAction = null;
-            addLog('新規施策を見送り、既存事業の継続と財政の蓄積を行いました。', 'normal');
-            updateAdvisor('next');
-            generateDynamicVoices();
-            advanceYear(0);
-        }
-
-        // 年次経過処理
-        function advanceYear(immediatePopGain) {
-            if (gameState.year >= 2050) {
-                endGame();
-                return;
-            }
-
-            // 年を進める
-            gameState.year += 1;
-            const yearEl = document.getElementById('current-year');
-            yearEl.classList.remove('animate-year-change');
-            void yearEl.offsetWidth; // リフロー強制
-            yearEl.classList.add('animate-year-change');
-
-            // 1. 税収の加算
-            const annualTax = calculateAnnualTax();
-            gameState.budget = Math.round((gameState.budget + annualTax) * 10) / 10;
-            setTimeout(() => {
-                showFloatingNumber('card-budget', `+${annualTax}億円(税収)`, true);
-            }, 250);
-
-            // 2. 税率による満足度・人口への影響
-            let taxSatDelta = 0;
-            let taxPopBonus = 0;
-            if (gameState.taxMode === 'low') {
-                taxSatDelta = 2;
-                taxPopBonus = 60;
-            } else if (gameState.taxMode === 'high') {
-                taxSatDelta = -4;
-                taxPopBonus = -80;
-            }
-
-            // 3. 自然増減と社会増減（魅力度・満足度・ブーストに基づく）
-            // ベースとして日本全体の過疎化トレンド（毎年 -160人 の自然減）がある
-            const naturalTrend = -160 + gameState.youthBoost + gameState.retentionBoost;
-            const attractionPull = Math.round((gameState.attraction - 35) * 3.5);
-            const satisfactionPull = Math.round((gameState.satisfaction - 45) * 2.5);
-
-            const naturalPopChange = naturalTrend + attractionPull + satisfactionPull + taxPopBonus;
-            gameState.population = Math.max(500, gameState.population + naturalPopChange);
-            gameState.popChangeLastYear = immediatePopGain + naturalPopChange;
-
-            // 満足度・魅力度の経年微調整
-            gameState.satisfaction = Math.min(100, Math.max(0, gameState.satisfaction + taxSatDelta - 1));
-            gameState.attraction = Math.min(100, Math.max(0, gameState.attraction - 1));
-
-            if (naturalPopChange !== 0) {
-                setTimeout(() => {
-                    const sign = naturalPopChange > 0 ? '+' : '';
-                    showFloatingNumber('card-pop', `${sign}${naturalPopChange}人(自然/社会増減)`, naturalPopChange > 0);
-                }, 400);
-            }
-
-            updateUI();
-
-            // 2050年到達チェック
-            if (gameState.year >= 2050) {
-                setTimeout(() => endGame(), 800);
-                return;
-            }
-
-            // 4. ランダム緊急事態イベント判定（約28%の確率、2028年以降）
-            if (gameState.year >= 2028 && Math.random() < 0.28) {
-                setTimeout(() => triggerRandomCrisis(), 650);
-            }
-        }
-
-        // 緊急危機イベントの発動
-        function triggerRandomCrisis() {
-            const event = CRISIS_EVENTS[Math.floor(Math.random() * CRISIS_EVENTS.length)];
-            gameState.currentCrisis = event;
-
-            document.getElementById('crisis-title').textContent = event.title;
-            document.getElementById('crisis-icon').textContent = event.icon;
-            document.getElementById('crisis-desc').textContent = event.desc;
-            document.getElementById('crisis-opt1-text').textContent = event.opt1Text;
-            document.getElementById('crisis-cost1').textContent = event.cost1Label;
-            document.getElementById('crisis-opt2-text').textContent = event.opt2Text;
-            document.getElementById('crisis-cost2').textContent = event.cost2Label;
-
-            const opt1Btn = document.getElementById('crisis-opt1');
-            if (gameState.budget < event.cost1) {
-                opt1Btn.classList.add('opacity-50');
-            } else {
-                opt1Btn.classList.remove('opacity-50');
-            }
-
-            document.getElementById('crisis-modal').classList.remove('hidden');
-        }
-
-        // 緊急危機イベントの選択結果
-        function resolveCrisis(choice) {
-            const event = gameState.currentCrisis;
-            if (!event) return;
-
-            if (choice === 1) {
-                if (gameState.budget < event.cost1) {
-                    showToast(`⚠️ 予算が不足しています！（必要: ${event.cost1}億円）`);
-                    return;
-                }
-                gameState.budget = Math.round((gameState.budget - event.cost1) * 10) / 10;
-                gameState.satisfaction = Math.min(100, Math.max(0, gameState.satisfaction + (event.opt1Effect.satisfaction || 0)));
-                gameState.attraction = Math.min(100, Math.max(0, gameState.attraction + (event.opt1Effect.attraction || 0)));
-                gameState.population = Math.max(500, gameState.population + (event.opt1Effect.pop || 0));
-                if (event.opt1Effect.economy) gameState.economyBoost += event.opt1Effect.economy;
-
-                showFloatingNumber('card-budget', `-${event.cost1}億円`, false);
-                addLog(`【緊急対応】${event.opt1Log}`, 'good');
-                showToast('緊急対応を実施し危機を乗り越えました！');
-            } else {
-                gameState.satisfaction = Math.min(100, Math.max(0, gameState.satisfaction + (event.opt2Effect.satisfaction || 0)));
-                gameState.attraction = Math.min(100, Math.max(0, gameState.attraction + (event.opt2Effect.attraction || 0)));
-                gameState.population = Math.max(500, gameState.population + (event.opt2Effect.pop || 0));
-                if (event.opt2Effect.economy) gameState.economyBoost = Math.max(0, gameState.economyBoost + event.opt2Effect.economy);
-
-                showFloatingNumber('card-satisfaction', `${event.opt2Effect.satisfaction}%`, false);
-                addLog(`【危機被害】${event.opt2Log}`, 'crisis');
-                showToast('対応を見送ったため地域にダメージが残りました…');
-            }
-
-            gameState.currentCrisis = null;
-            document.getElementById('crisis-modal').classList.add('hidden');
-            generateDynamicVoices();
-            updateUI();
-        }
-
-        // 🏙️ 街並みビジュアルモニターの動的更新
-        function updateTownVisual() {
-            const box = document.getElementById('town-visual-box');
-            const tag = document.getElementById('town-status-tag');
-            const pop = gameState.population;
-            const attr = gameState.attraction;
-            const sat = gameState.satisfaction;
-
-            let icons = [];
-            let bgClass = 'from-sky-100 to-amber-50';
-
-            if (pop >= 8000 && attr >= 70) {
-                tag.textContent = '✨ 地方創生の奇跡・大繁栄';
-                tag.className = 'bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-sans text-[9px] font-bold';
-                bgClass = 'from-sky-200 via-pink-50 to-amber-100';
-                icons = ['🚄', '🏯', '🌸', '🏢', '👨‍👩‍👧‍👦', '🎡', '☀️'];
-            } else if (pop >= 6000 || (attr >= 55 && sat >= 55)) {
-                tag.textContent = '🌱 活気あふれる発展中';
-                tag.className = 'bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-sans text-[9px] font-bold';
-                bgClass = 'from-sky-100 to-emerald-50';
-                icons = ['🚃', '🏯', '🌳', '🏫', '👨‍👩‍👧', '🏪'];
-            } else if (pop >= 4000 && sat >= 35) {
-                tag.textContent = '🍃 穏やかな田園都市';
-                tag.className = 'bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full font-sans text-[9px]';
-                bgClass = 'from-sky-100 to-amber-50';
-                icons = ['🚌', '⛩️', '🌾', '🏠', '👵', '🚲'];
-            } else {
-                tag.textContent = '🍂 過疎化進行・対策急務';
-                tag.className = 'bg-rose-100 text-shunuri px-2 py-0.5 rounded-full font-sans text-[9px] font-bold';
-                bgClass = 'from-stone-200 to-amber-100/60';
-                icons = ['🏚️', '🌲', '🍂', '👵', '🚧'];
-            }
-
-            box.className = `h-16 bg-gradient-to-b ${bgClass} rounded-xl p-2 flex items-center justify-around border border-stone-200/80 relative overflow-hidden transition-all duration-500`;
-            box.innerHTML = icons.map((ic, i) => `
-                <span class="text-2xl select-none animate-bounce-subtle" style="animation-delay: ${i * 0.25}s">${ic}</span>
-            `).join('');
-        }
-
-        // UI全体の更新
-        function updateUI() {
-            document.getElementById('current-year').textContent = `${gameState.year} 年`;
-            const rem = Math.max(0, 2050 - gameState.year);
-            document.getElementById('remaining-years').textContent = `（残り ${rem} 年）`;
-
-            // 人口
-            document.getElementById('population').textContent = `${gameState.population.toLocaleString()} 人`;
-            const popDiffEl = document.getElementById('pop-change');
-            const diff = gameState.popChangeLastYear;
-            if (diff > 0) {
-                popDiffEl.textContent = `前年比 +${diff.toLocaleString()}人`;
-                popDiffEl.className = 'text-[10px] text-matsuba font-bold';
-            } else if (diff < 0) {
-                popDiffEl.textContent = `前年比 ${diff.toLocaleString()}人`;
-                popDiffEl.className = 'text-[10px] text-shunuri font-bold';
-            } else {
-                popDiffEl.textContent = `前年比 ±0人`;
-                popDiffEl.className = 'text-[10px] text-stone-500 font-bold';
-            }
-
-            // 予算・税収
-            document.getElementById('budget').textContent = `${gameState.budget.toFixed(1)} 億円`;
-            const annualTax = calculateAnnualTax();
-            document.getElementById('tax-income').textContent = `年税収 +${annualTax.toFixed(1)}億円`;
-
-            // 魅力度
-            document.getElementById('attraction').textContent = `${gameState.attraction} pt`;
-            document.getElementById('attraction-bar').style.width = `${gameState.attraction}%`;
-
-            // 満足度
-            document.getElementById('satisfaction').textContent = `${gameState.satisfaction} %`;
-            document.getElementById('satisfaction-bar').style.width = `${gameState.satisfaction}%`;
-
-            // 予算不足の施策ボタンを視覚的に半透明化
-            document.querySelectorAll('.policy-btn').forEach(btn => {
-                const cost = Number(btn.getAttribute('data-cost'));
-                if (gameState.budget < cost) {
-                    btn.classList.add('opacity-50');
-                } else {
-                    btn.classList.remove('opacity-50');
-                }
-            });
-
-            updateTownVisual();
-        }
-
-        // 🏆 ゲーム終了・評価画面の表示
+        /**
+         * ==========================================
+         * 11. 2050年 エンディング・ランク判定
+         * ==========================================
+         */
         function endGame() {
-            gameState.isGameOver = true;
+            state.isGameOver = true;
+            playSE('win');
 
-            const pop = gameState.population;
-            const bud = gameState.budget;
-            const attr = gameState.attraction;
-            const sat = gameState.satisfaction;
-
-            // 総合スコア算出
-            const score = (pop / 100) + (bud * 0.8) + (attr * 1.2) + (sat * 1.2);
+            // 総合スコア算出（初期人口800人スタート基準）
+            const totalScore = Math.round(
+                (state.population / 15) +
+                (state.budget * 1.2) +
+                (state.attraction * 1.5) +
+                (state.satisfaction * 1.5)
+            );
 
             let rank = 'C';
-            let badge = '🍂';
+            let badge = '🌱';
+            let title = '2050年 任期満了';
             let comment = '';
 
-            if (score >= 280 && pop >= 7500) {
-                rank = 'S（日本創生の伝説的知事）';
-                badge = '👑';
-                comment = '素晴らしい統治手腕です！過疎化の危機にあった地域を見事にV字回復させ、人口・経済・住民幸福度のすべてが調和した「令和の理想郷」を築き上げました。あなたの政策は全国の自治体の教科書となるでしょう！';
-            } else if (score >= 210 && pop >= 5500) {
-                rank = 'A（名知事・地域再生の立役者）';
+            // Sランクは全指標の高水準達成が必須の難関条件に設定
+            if (
+                totalScore >= 460 &&
+                state.population >= 3000 &&
+                state.attraction >= 80 &&
+                state.satisfaction >= 80 &&
+                state.budget >= 15
+            ) {
+                rank = 'S（奇跡の地方創生マスター）';
+                badge = '🏆';
+                title = '全国が注目する理想郷へ！';
+                comment = '人口800人・予算8億円という絶望的な状況から、人口3,000人超・魅力度80pt超・満足度80%超・健全財政のすべてを成し遂げました！まさに伝説の名知事です！';
+            } else if (totalScore >= 340 && state.population >= 1800 && state.satisfaction >= 60) {
+                rank = 'A（名知事・地域再生成功）';
                 badge = '🎉';
-                comment = '見事な手腕です！少子高齢化と人口流出の波を跳ね返し、就任時よりも人口と魅力を大きく伸ばすことに成功しました。世代を超えて愛される元気な街へと生まれ変わりました。';
-            } else if (score >= 150 && pop >= 4000) {
+                title = '活気と笑顔あふれる街を実現！';
+                comment = '消滅可能性都市の危機を見事に跳ね返し、人口倍増と地域ブランドの確立に成功しました！次世代の若者たちが誇りを持って暮らせる素晴らしい自治体へと生まれ変わりました。';
+            } else if (totalScore >= 230) {
                 rank = 'B（堅実な自治体運営）';
                 badge = '🍵';
-                comment = '厳しい時代の中でよく地域を守り抜きました。急激な人口減少を食い止め、一定の暮らしやすさと財政基盤を維持しています。さらなる産業育成や若者定住策があれば、より大きく飛躍できたはずです。';
+                title = '地域の暮らしを守り抜いた24年間';
+                comment = '厳しい時代の中でも財政と住民生活のバランスを保ち、地域の灯を守り抜きました。あと一歩、魅力度や若者定住策を強化できればさらなる飛躍が期待できます！';
             } else {
-                rank = 'C（消滅可能性都市の危機）';
-                badge = '📉';
-                comment = '残念ながら人口流出と活力低下を食い止めることができませんでした。財政バランスや住民満足度、魅力度のどれかが欠けると人は離れてしまいます。次は「税収基盤の強化」と「定住・魅力施策」の両立に挑戦しましょう！';
+                rank = 'C（苦難の時代・再挑戦へ）';
+                badge = '📜';
+                title = '人口減少の波は厳しかった…';
+                comment = '財政難や満足度低下により、地域の縮小を食い止めることができませんでした。序盤は低コストな「農林水産(5億)」や「IT誘致(6億)」で税収基盤を育てつつ、多様な施策に投資するのが再生の鍵です！';
             }
 
             document.getElementById('result-badge').textContent = badge;
-            document.getElementById('result-rank').textContent = `評価ランク: ${rank}`;
-            document.getElementById('final-pop').textContent = `${pop.toLocaleString()} 人（開始時 5,000人）`;
-            document.getElementById('final-budget').textContent = `${bud.toFixed(1)} 億円`;
-            document.getElementById('final-attraction').textContent = `${attr} pt`;
-            document.getElementById('final-satisfaction').textContent = `${sat} %`;
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-rank').textContent = `総合評価ランク: ${rank}`;
+            document.getElementById('final-pop').textContent = `${state.population.toLocaleString()} 人（開始時比 ${state.population >= INITIAL_POPULATION ? '+' : ''}${(state.population - INITIAL_POPULATION).toLocaleString()}人）`;
+            document.getElementById('final-budget').textContent = `${state.budget.toFixed(1)} 億円`;
+            document.getElementById('final-attraction').textContent = `${state.attraction} pt`;
+            document.getElementById('final-satisfaction').textContent = `${state.satisfaction} %`;
             document.getElementById('result-comment').textContent = comment;
 
             document.getElementById('result-modal').classList.remove('hidden');
         }
 
-        // 🔄 ゲームのリスタート
-        function restartGame() {
-            gameState = {
-                year: 2026,
-                population: 5000,
-                budget: 30,
-                attraction: 30,
-                satisfaction: 40,
-                taxMode: 'normal',
-                youthBoost: 0,
-                economyBoost: 0,
-                retentionBoost: 0,
-                popChangeLastYear: 0,
-                currentCrisis: null,
-                activeTab: 'advisor',
-                lastAction: null,
-                isGameOver: false
-            };
-
-            document.getElementById('result-modal').classList.add('hidden');
-            document.getElementById('crisis-modal').classList.add('hidden');
-            document.getElementById('log-container').innerHTML = `
-                <div class="p-1.5 bg-stone-50 rounded text-stone-600 border-l-2 border-stone-300 font-japanese">【2026年】新知事に就任しました。日本の地域再生に向けて出発しましょう！</div>
-            `;
-
-            // 税率ボタンの表示リセット
-            setTaxMode('normal');
-            switchFeedbackTab('advisor');
-            updateAdvisor('welcome');
-            generateDynamicVoices();
-            updateUI();
-            showToast('新しい任期がスタートしました！');
-        }
+        // 初期表示時のキャラクター・景観セットアップ
+        window.addEventListener('DOMContentLoaded', () => {
+            resetGameState();
+            updateAllUI();
+        });
     </script>
 </body>
 </html>
